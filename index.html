@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Korea Trip Route</title>
+<title>Korea Trip Route · v6</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a calm, practical travel desk - the finding first, then the day.
@@ -112,7 +112,51 @@ mark.exit{background:#ffd54a;color:#1b1b1b;border-radius:5px;padding:0 5px;font-
 .bigord{font-size:clamp(30px,7vw,60px);line-height:1.35}
 body.ro .qty,body.ro [data-muse],body.ro [data-mclr]{pointer-events:none;opacity:.6}
 </style>
-</head><body>
+<style>
+/* v6 */
+.stk6{display:inline-grid;place-items:center;width:1.9em;height:1.9em;margin-right:7px;border-radius:50%;background:var(--panel);border:1px solid var(--line);font-size:18px;line-height:1;vertical-align:-3px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.stk6.t-hotel{background:#fff3d6}.stk6.t-home{background:#e7f0ff}.stk6.t-dinner,.stk6.t-lunch,.stk6.t-breakfast{background:#ffe9dc}.stk6.t-night{background:#efe6ff}.stk6.t-cafe{background:#f4ebe1}.stk6.t-transport,.stk6.t-flight{background:#e6f4f1}
+.stk6.sm{width:1.4em;height:1.4em;font-size:12px;margin:0 4px 0 -2px}
+h3 .stk6{width:1.6em;height:1.6em;font-size:16px}
+.stop.home6{border-style:dashed;background:var(--panel)}
+.sw6{font-style:normal;color:var(--blue);font-weight:600}
+.swap6{margin:-4px 0 6px 40px;padding:10px 12px;border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;background:var(--panel);font-size:14px}
+.swap6 label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:600}
+.swap6 select{min-height:38px;max-width:100%;flex:1 1 16em;border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:var(--bg);color:var(--ink);font:inherit}
+.swap6.dsw{margin:10px 0;border-top:1px solid var(--line);border-radius:10px}
+.go6{margin:6px 0}
+.hopg{margin:5px 0 0;color:var(--ink);font-size:13px}
+.arr6{margin:8px 0 0;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.arr6 summary{list-style:none;cursor:pointer;padding:8px 10px;font-weight:700;display:flex;align-items:center;gap:8px}
+.arr6 summary::-webkit-details-marker{display:none}
+.pl6{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;flex:none}
+.pl6::before{content:'+'}
+.arr6[open] .pl6::before{content:'−'}
+.arr6 ul{margin:0;padding:0 12px 10px 34px}
+.arr6 li{margin:3px 0}
+.ord6{margin:10px 0}
+.ord6 summary{cursor:pointer}
+.ordbar{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.ordw{margin:6px 0;padding:8px 12px 8px 28px;border-radius:10px;background:#fff1f1;color:#8a1c22}
+.ordl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.ordl li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}
+.ordl .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.ordt{flex:1 1 16em}.ordt small{display:block;color:var(--mute)}
+.ordc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ordc select{min-height:34px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.bk6,.ann6{display:grid;gap:10px;margin:14px 0}
+.bkr{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-left:6px solid #9aa5b1;border-radius:12px;padding:12px;background:var(--bg)}
+.bkr.bad{border-left-color:#d9363e}.bkr.warn{border-left-color:#e0862b}.bkr.mid{border-left-color:var(--blue)}.bkr.ok{border-left-color:#2e8b57}
+.bks span{font-weight:800}.bkr.bad .bks span{color:#d9363e}.bkr.warn .bks span{color:#c26a12}.bkr.ok .bks span{color:#2e8b57}
+.bks small{display:block;color:var(--mute);font-size:12px}
+.bkr a.bt{display:inline-grid;place-items:center;text-decoration:none;color:#fff;white-space:nowrap}.bkm h4{margin:0 0 4px}.bkm p{margin:0}
+@media (max-width:700px){.bkr{grid-template-columns:1fr}}
+.annr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:12px;padding:12px;background:var(--bg)}
+.annr.bad{border-left-color:#d9363e}.annr.ok{border-left-color:#2e8b57}.annr.mine{border-left-color:#8a4fbf}
+.annr h4{margin:0 0 4px}.annr p{margin:0 0 4px}
+.newsl{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}
+.air6{margin-top:10px}.air6 summary{cursor:pointer}.airl{margin:6px 0;padding-left:20px}.airl li{margin:4px 0}
+</style></head><body>
 
 <style>
 .top{background:var(--blue);color:#fff;padding-bottom:28px}
@@ -362,6 +406,14 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,.bt:focus-visibl
 <div class="big" id="bigPh" hidden role="dialog" aria-modal="true" aria-label="Phrase"><div class="k" id="bigK"></div><div class="e" id="bigE"></div><button class="bt" type="button" id="bigX">Close</button></div>
 
 <!-- VISA -->
+<section class="tabp band" id="tab-book" hidden><div class="wrap">
+<div class="ph"><h2>Book early: which tickets to buy first</h2><p>Everything that sells out or opens on a fixed date, sorted by what to do first. Dates follow your day order.</p></div>
+<div id="bookWrap"></div>
+</div></section>
+<section class="tabp band" id="tab-news" hidden><div class="wrap">
+<div class="ph"><h2>Announcements: closures, maintenance and changes</h2><p>Things that affect your route — newest heads-ups first — plus quick links to check the latest news before each day.</p></div>
+<div id="annWrap"></div>
+</div></section>
 <section class="tabp band" id="tab-visa" hidden><div class="wrap">
 <div class="ph"><h2>Visa &amp; entry: what you need before you fly</h2><p>For Singapore passport holders on this trip — what's needed, when to submit the arrival card, and a tick box for each traveller.</p></div>
 <div id="visaWrap"></div>
@@ -586,11 +638,17 @@ const K=[[[126.63,37.78],[126.67,37.8],[126.67,37.83],[126.67,37.92],[126.76,37.
 ;
 const PH={"D02-03":{"a":"Basile Morin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Hydrangea_macrophylla_in_front_of_Seongsan_Ilchulbong_volcano_at_blue_hour_in_Jeju_Island_South_Korea.jpg"},"D03-02":{"a":"Yhnn0065","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Cheonjiyeon_Waterfall_20160616_092608.jpg"},"D03-05":{"a":"Bernard Gagnon","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Daepo_Jusangjeolli_Cliff_02.jpg"},"D04-04":{"a":"Lcarrion88","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Hyeopjae_Beach_Scenery.jpg"},"D05-06":{"a":"Basile Morin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Colorful_houses_in_Gamcheon_Culture_Village_at_sunset_in_Busan_South_Korea.jpg"},"D06-02":{"a":"Christian Bolz","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Haedong_Yonggungsa_Temple_near_Busan.jpg"},"D06-07":{"a":"Masterhatch","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Gwangalli_Beach_and_Gwangan_Bridge_Busan.jpg"},"D07-03":{"a":"Basile Morin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Bulguksa_temple_entrance_gate_stairs_flower_bed_and_blue_sky_in_Gyeongju_South_Korea.jpg"},"D07-08":{"a":"Basile Morin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Water_reflection_of_Donggung_Palace_in_Wolji_Pond_at_blue_hour_in_Gyeongju_South_Korea.jpg"},"D09-06":{"a":"Frank Schulenburg","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Gyeonghoeru_(Royal_Banquet_Hall)_at_Gyeongbokgung_Palace,_Seoul.jpg"},"D09-05":{"a":"Basile Morin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Bukchon-ro_11-gil_street_with_hanok_houses_at_blue_hour_in_Bukchon_Hanok_Village_Seoul.jpg"},"D10-03":{"a":"Kanishk0001","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:N_Seoul_Tower_complex_staircase.jpg"},"D11-02":{"a":"anonymous","l":"Public domain","u":"https://commons.wikimedia.org/wiki/File:Korean_art-Donggwoldo-Changdeokgung_and_Changgyeonggung-Dong-A_University-01.jpg"},"D12-03":{"a":"Namc87","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Namiseom_1.jpg"},"D13-05":{"a":"kallerna","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Lotte_World_morning_view_8.jpg"},"D01-05":{"a":"Jeong seolah","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Yongduam_in_jeju.jpg"},"D01-07":{"a":"thddbwnd","l":"CC BY 3.0","u":"https://commons.wikimedia.org/wiki/File:Jeju_dongmun_market_1.JPG"},"D02-04":{"a":"Republic of Korea from Seoul","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Jeju_Island_20141127_25_(15892738751).jpg"},"D02-06":{"a":"Sgroey","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Bijarim_nutmeg_forest_jeju_korea_4.jpg"},"D02-07":{"a":"Sgroey","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Jeju_woljeongri_beach_1.jpg"},"D02-08":{"a":"Thddbwnd","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Jeju_Hamdeok_Beach_2.jpg"},"D03-03":{"a":"Tool79","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:%EC%99%B8%EB%8F%8C%EA%B0%9C.jpg"},"D03-04":{"a":"Seefooddiet","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Seogwipo_Maeil_Olle_Market_03.jpg"},"D03-06":{"a":"골뱅이","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Waterfall,_Camellia_Hill,_Jeju_(%ED%8F%AD%ED%8F%AC,_%EC%A0%9C%EC%A3%BC_%EC%B9%B4%EB%A9%9C%EB%A6%AC%EC%95%84%ED%9E%90)_-_panoramio.jpg"},"D04-02":{"a":"Basile Morin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Wooden_staircase_steps_in_the_forest_of_Hallasan_Park_Eorimok_Trail_at_dusk_on_Jeju_Island_in_South_Korea.jpg"},"D04-03":{"a":"Matt Kieffer","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Osulloc_Tea_Museum_%26_Fields,_Jeju.jpg"},"D04-05":{"a":"Republic of Korea from Seoul","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Jeju_Island_20141128_03_(15895786961).jpg"},"D05-07":{"a":"Bernard Gagnon","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Jagalchi_Market_02.jpg"},"D05-08":{"a":"grego1402","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Biff_Square_Busan_Claude_Lelouch.jpg"},"D06-04":{"a":"VN.NguyenDucDuy","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Sky_Capsule_train_at_Haeundae_Blueline_Park,_Busan.jpg"},"D06-05":{"a":"Andrewssi2","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Cheongsapo.jpg"},"D07-04":{"a":"Seok-Hong, Han","l":"KOGL Type 1","u":"https://commons.wikimedia.org/wiki/File:Front_view_of_Seokguram_from_front_chamber.jpg"},"D07-06":{"a":"Basile Morin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Sunset_over_the_Tumuli_Park_in_Gyeongju_Historic_Site_Wolseong_District_South_Korea.jpg"},"D07-07":{"a":"Seefooddiet","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Hwangnidan-gil_01.jpg"},"D08-02":{"a":"VN.NguyenDucDuy","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Stairway_at_Huinnyeoul_Culture_Village_in_Busan,_South_Korea.jpg"},"D08-04":{"a":"*intacto","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Korea-Busan-Taejongdae-03.jpg"},"D08-05":{"a":"bryan...","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Songdo_Cloud_Trails_Skywalk_Songdo_Beach_Busan_(45749115681).jpg"},"D09-07":{"a":"S h y numis","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Ikseon-dong_%EC%9D%B5%EC%84%A0%EB%8F%99_October_1_2020_3.jpg"},"D09-08":{"a":"Basile Morin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Cheonggyecheon_stream_at_sunrise_with_trees_in_Seoul.jpg"},"D10-02":{"a":"Mobius6","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Namsangol_Hanok_Village_20240409_048.jpg"},"D10-05":{"a":"lumoplank","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Myeongdong,_Seoul_-_Myeongdong3165.jpg"},"D10-06":{"a":"Adbar","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Namdaemun_Market_Alley.jpg"},"D10-07":{"a":"Bgag","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Gwangjang_Market,_Seoul_02.jpg"},"D10-08":{"a":"Eugene Lim","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Dongdaemun_Design_Plaza_at_night,_Seoul,_Korea.jpg"},"D12-05":{"a":"날개 at Korean Wikipedia","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:The_Garden_of_Morning_Calm.JPG"},"D13-02":{"a":"Sean Young (@assanges)","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Starfield_Library_COEX_20240218.jpg"},"D13-03":{"a":"kallerna","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Bongeunsa_Seoul_8.jpg"},"D14-04":{"a":"Rachel.zrq","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Flowers_in_Seoul_Forest_Park.jpg"},"D14-06":{"a":"kallerna","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Yeouido_Hangang_Park_from_Mapo_Bridge_1.jpg"}};
 
+// ---- v6: day order (move days; dates stay in place) ----
+const DATES6=D.days.map(d=>({date:d.date,dow:d.dow,city:/flight/i.test(d.city||'')?'':d.city}));
+const ORD6=(()=>{try{const o=JSON.parse(localStorage.getItem(TRIP.key+'order')||'null');const n=D.days.length;if(Array.isArray(o)&&o.length===n&&o.slice().sort((a,b)=>a-b).every((v,i)=>v===i))return o}catch(e){}return D.days.map((_,i)=>i)})();
+{const src=D.days.slice();D.days=ORD6.map((o,p)=>Object.assign(src[o],{date:DATES6[p].date,dow:DATES6[p].dow,od:o}))}
+
 // ===== Shared planner core: traveller count, schedule edits, hotel & restaurant picks =====
 // Plan amounts in D are for 2 people; fares are per person. N = travellers chosen on the Budget tab (1-10).
 const N=(()=>{try{const b=JSON.parse(localStorage.getItem(TRIP.key+'budget')||'null');const n=b&&Array.isArray(b.names)?b.names.length:0;return n>=1&&n<=10?n:TRIP.defN}catch(e){return TRIP.defN}})();
 const scale=v=>Math.round(v*N/2/TRIP.rnd)*TRIP.rnd;
 const D0=JSON.parse(JSON.stringify(D));
+const OD=i=>(D0.days[i]&&D0.days[i].od!=null)?D0.days[i].od:i;const POS=o=>ORD6.indexOf(o);
 const toMin=s=>{const [hm,x]=String(s).split(' ');const [h,m]=hm.split(':').map(Number);return h*60+m+(x==='+1'?1440:0)};
 const fmtT=m=>{m=Math.max(0,Math.round(m));const nx=m>=1440;if(nx)m-=1440;m=Math.min(m,1439);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')+(nx?' +1':'')};
 let ED=(()=>{try{return JSON.parse(localStorage.getItem(TRIP.key+'edits')||'{}')||{}}catch(e){return {}}})();
@@ -624,7 +682,7 @@ D.days=buildDays(false);BASE=D.days; // picks are applied at the end, once resta
 
 const MON=k=>krw(k)+' KRW';
 const pk2=v=>v*N/2;
-const pcode=(d,k)=>`D${String(d+1).padStart(2,'0')}-${String(k+1).padStart(2,'0')}`;
+const pcode=(d,k)=>`D${String(OD(d)+1).padStart(2,'0')}-${String(k+1).padStart(2,'0')}`;
 const CITY={Jeju:'#f08a24',Busan:'#0f8b8d',Gyeongju:'#c79a1e',Seoul:'#cd2e3a',Incheon:'#6b5bd2',Flight:'#7b8aa3','Flight home':'#7b8aa3'};
 const TYPE={Sight:'Sight',Breakfast:'Food',Lunch:'Food',Dinner:'Food',Cafe:'Cafe',Night:'Night',Hotel:'Hotel',Transport:'Move',Flight:'Flight'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -760,7 +818,7 @@ const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim
 const dayLbl=i=>`Day ${i+1} · ${fmtDate(D.days[i].date)}`;
 
 // ---------- tabs ----------
-const TABS=[['route','Route & days'],['trip','Trip map'],['budget','Budget'],['food','Restaurants'],['hotels','Hotels'],['checklist','Checklists'],['careful','Be careful'],['shopping','Shopping list'],['weather','Weather'],['map','Map'],['transport','Transport vs Klook'],['visa','Visa & entry'],['apps','Apps'],['sos','Emergency']];
+const TABS=[['route','Route & days'],['trip','Trip map'],['book','Book early'],['news','Announcements'],['budget','Budget'],['food','Restaurants'],['hotels','Hotels'],['checklist','Checklists'],['careful','Be careful'],['shopping','Shopping list'],['weather','Weather'],['transport','Transport vs Klook'],['visa','Visa & entry'],['apps','Apps'],['sos','Emergency']];
 const tabBar=$('tabs');
 tabBar.innerHTML=TABS.map(([k,l])=>`<button type="button" role="tab" data-t="${k}" aria-selected="false">${l}</button>`).join('');
 let curTab='route';
@@ -906,7 +964,7 @@ const CVG=[['Money','b',[['Cash still matters','Markets, street stalls and some 
  ['Safety & etiquette','',[['Emergency numbers','112 police · 119 fire & ambulance · 1330 tourist hotline (English, 24 h).'],['Quiet in hanok villages','People live in Bukchon and Ikseon-dong.'],['Priority seats','Leave the pink and end seats on trains for elderly and pregnant riders.']]],
  ['Phone & power','b',[['Plugs are Type C / F, 220 V','Bring an adapter from Singapore.'],['Activate the eSIM at the airport','Some Korean sites need a local number for sign-up; use Klook / Trip.com instead.']]],
  ['Documents','y',[['K-ETA','Check whether Singapore passport holders need one for 2027 on the official k-eta.go.kr site before you fly.'],['Passport for tax refund','Shops and airport kiosks scan it.']]]];
-$('cvDays').innerHTML=CVD.map(([i,h,p])=>`<div class="dw"><b>${esc(dayLbl(i))}</b><div><b style="font-family:inherit">${esc(h)}</b><br><span style="color:var(--mute)">${esc(p)}</span></div></div>`).join('');
+$('cvDays').innerHTML=CVD.slice().sort((a,b)=>POS(a[0])-POS(b[0])).map(([i,h,p])=>`<div class="dw"><b>${esc(dayLbl(POS(i)))}</b><div><b style="font-family:inherit">${esc(h)}</b><br><span style="color:var(--mute)">${esc(p)}</span></div></div>`).join('');
 $('cvGen').innerHTML=CVG.map(([t,c,its])=>`<div><h3 style="font-size:19px;margin-bottom:8px">${t}</h3><div class="rows">${its.map(([h,p])=>`<div class="warn ${c}"><h4>${esc(h)}</h4><p>${esc(p)}</p></div>`).join('')}</div></div>`).join('');
 
 // ---------- shopping ----------
@@ -983,8 +1041,8 @@ const PKG={1:{n:'Jeju East UNESCO day tour',k:85000,src:'Klook ~S$37 pp',inc:'Co
  12:{n:'Nami + Garden of Morning Calm tour',k:140000,src:'Klook ~US$30–66 pp (mid option)',inc:'Return coach from Seoul; check whether Nami entry is included',v:'Tour — saves ITX booking and two taxis'}};
 const CAR={k:440000,days:[1,2,3]};
 function renderTr(){const A=D.days.reduce((a,d,i)=>a+legK(i),0),Am=D.days.reduce((a,d,i)=>a+legM(i),0);
- let Bk=A;Object.entries(PKG).forEach(([i,p])=>{Bk+=pk2(p.k)-(p.rep!=null?pk2(p.rep):legK(+i))});
- const Ck=A-CAR.days.reduce((a,i)=>a+legK(i),0)+CAR.k*Math.ceil(N/4);
+ let Bk=A;Object.entries(PKG).forEach(([i,p])=>{Bk+=pk2(p.k)-(p.rep!=null?pk2(p.rep):legK(POS(+i)))});
+ const Ck=A-CAR.days.reduce((a,i)=>a+legK(POS(i)),0)+CAR.k*Math.ceil(N/4);
  const sc=[['A · All public transport',A,'pt',[`T-money buses + subway, taxis where buses are thin`,`KTX / ITX bought on Korail`,`~${Math.round(Am/60)} hrs on the move over 16 days`,'Cheapest, most flexible; most waiting on Jeju & Gyeongju days']],
   ['B · Mix: public transport + Klook / Trip.com',Bk,'kl',['Tours on 28 Feb, 1 Mar, 5 Mar, 10 Mar','KTX via Trip.com coupon on 7 Mar','Public transport everywhere else','Tour prices include guides and some entries']],
   ['C · Jeju rental car + public transport',Ck,'kl',[`${Math.ceil(N/4)} car${N>4?'s':''} 28 Feb – 2 Mar (~S$110/day each + fuel)`,'Needs International Driving Permit','Public transport from Busan onwards','Most freedom on Jeju; parking is easy outside the city']]];
@@ -993,7 +1051,7 @@ function renderTr(){const A=D.days.reduce((a,d,i)=>a+legK(i),0),Am=D.days.reduce
  $('trSc').innerHTML=sc.map(([n,k,t,ul])=>`<div class="sc${k===best?' win':''}"><span class="tag ${t}">${k===best?'Cheapest':t==='pt'?'Public transport':'Klook / Trip.com'}</span><h4 style="margin-top:8px">${esc(n)}</h4><b class="amt">${W$(k)}</b><span class="sub">${S$(k)} for ${N} · ${S$(k/N)} each</span><ul>${ul.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
  const mx=Math.max(A,Bk,Ck);const f=$('trFig');f.classList.remove('fig');f.style.minHeight='0';
  f.innerHTML=`<div class="rows">${sc.map(([n,k,t])=>`<div class="brow" style="grid-template-columns:minmax(0,12em) minmax(0,1fr) 7.5em"><span>${esc(n.split(' · ')[1])}</span><div class="bar" style="height:22px"><i style="width:${k/mx*100}%;background:${t==='pt'?'#0f8b8d':'#f08a24'}"></i></div><b style="text-align:right;white-space:nowrap">${S$(k)}</b></div>`).join('')}</div>`;
- $('trTable').innerHTML=`<thead><tr><th>Day</th><th style="text-align:right">Public transport for ${N}</th><th style="text-align:right">Time moving</th><th>Klook / Trip.com option</th><th style="text-align:right">Package for ${N}</th><th>Use</th></tr></thead><tbody>${D.days.map((d,i)=>{const p=PKG[i],alt=p?p.n:(d.pk[0]?d.pk[0].item:''),car=CAR.days.includes(i);return `<tr><td><b>${esc(dayLbl(i))}</b><br><span class="sub">${esc(dayCity(d))}</span></td><td class="n">${legK(i)?W$(legK(i)):'–'}</td><td class="n">${legM(i)?Math.floor(legM(i)/60)+'h '+String(legM(i)%60).padStart(2,'0')+'m':'–'}</td><td>${alt?esc(alt):'<span class="sub">Nothing worth booking</span>'}${p?`<br><span class="sub">${esc(p.inc)} · ${esc(p.src)}</span>`:car?'<br><span class="sub">or Jeju rental car day</span>':''}</td><td class="n">${p?W$(pk2(p.k)):'–'}</td><td>${p?`<span class="tag kl">${esc(p.v)}</span>`:`<span class="tag pt">Public transport</span>`}</td></tr>`}).join('')}</tbody>`}
+ $('trTable').innerHTML=`<thead><tr><th>Day</th><th style="text-align:right">Public transport for ${N}</th><th style="text-align:right">Time moving</th><th>Klook / Trip.com option</th><th style="text-align:right">Package for ${N}</th><th>Use</th></tr></thead><tbody>${D.days.map((d,i)=>{const p=PKG[OD(i)],alt=p?p.n:(d.pk[0]?d.pk[0].item:''),car=CAR.days.includes(OD(i));return `<tr><td><b>${esc(dayLbl(i))}</b><br><span class="sub">${esc(dayCity(d))}</span></td><td class="n">${legK(i)?W$(legK(i)):'–'}</td><td class="n">${legM(i)?Math.floor(legM(i)/60)+'h '+String(legM(i)%60).padStart(2,'0')+'m':'–'}</td><td>${alt?esc(alt):'<span class="sub">Nothing worth booking</span>'}${p?`<br><span class="sub">${esc(p.inc)} · ${esc(p.src)}</span>`:car?'<br><span class="sub">or Jeju rental car day</span>':''}</td><td class="n">${p?W$(pk2(p.k)):'–'}</td><td>${p?`<span class="tag kl">${esc(p.v)}</span>`:`<span class="tag pt">Public transport</span>`}</td></tr>`}).join('')}</tbody>`}
 
 // ---------- restaurants ----------
 // [name, korean name (for map search), dish, KRW per person, note]
@@ -1036,7 +1094,7 @@ const R={
  SSL:[['Seongsu Jokbal','성수족발','Braised pig\'s trotters',20000,''],['Seongsu Station food alley','성수역 맛집거리','Noodles, rice bowls',12000,''],['Daelim Changgo','대림창고','Brunch plates',18000,'']],
  YDD:[['Kyochon Chicken (delivery to park)','교촌치킨 여의도','Soy-garlic fried chicken',15000,'Order to the delivery zone'],['The Hyundai Seoul food hall','더현대서울 식당가','Huge basement food hall',18000,''],['Hangang convenience-store ramyeon','한강 편의점 라면','Instant ramyeon machine',5000,'Very Seoul']],
  ICN:[['Incheon T1 Korean food court','인천공항 1터미널 푸드코트','Bibimbap, gukbap',13000,''],['Bonjuk Incheon Airport','본죽 인천공항','Rice porridge',12000,''],['Paris Baguette Incheon T1','파리바게뜨 인천공항','Bakery & coffee',8000,'']]};
-const MEALMAP=[['JCB','JCL','JCD'],['JCB','JEL','JED'],['JCB','SGL','SGD'],['JCB','JWL','JCD2'],['JAB','BSL','BND'],['HUB','HUL','HUD'],['BSB','GJL','GJD'],['BSB','BNL','BSD'],['BSB','SJL','SJD'],['SMB','SML','SDL'],['SMB','SDL','HDD'],['SMB','NML','SED'],['GNB','GNL','GND'],['SSB','SSL','YDD'],['HDB','HDL','ICN'],['ICN',null,null]];
+const MEALMAP=[['JCB','JCL','JCD'],['JCB','JEL','JED'],['JCB','SGL','SGD'],['JCB','JWL','JCD2'],['JAB','BSL','BND'],['HUB','HUL','HUD'],['BSB','GJL','GJD'],['BSB','BNL','BSD'],['BSB','SJL','SJD'],['SMB','SML','SDL'],['SMB','SDL','HDD'],['SMB','NML','SED'],['GNB','GNL','GND'],['SSB','SSL','YDD'],['HDB','HDL','ICN'],['ICN',null,null]];{const m6=MEALMAP.slice();ORD6.forEach((o,p)=>MEALMAP[p]=m6[o])}
 const MEALS=['Breakfast','Lunch','Dinner'];
 let FP=LS.get('foodpick',{});let fdDay=0;
 function mealOpts(di,mi){const d=BASE[di],key=MEALMAP[di][mi];if(!key&&!d.stops.some(s=>s.type===MEALS[mi]))return null;
@@ -1401,7 +1459,7 @@ const kmTxt=k=>k<1?Math.round(k*1000)+' m':k<10?k.toFixed(1)+' km':Math.round(k)
 function locStart(){LOC.err='';if(!navigator.geolocation){LOC.err='This browser can’t share your location.';locUI();return}
  if(LOC.watch!=null)navigator.geolocation.clearWatch(LOC.watch);
  LOC.watch=navigator.geolocation.watchPosition(p=>{const first=!LOC.pos;LOC.pos=[+p.coords.latitude.toFixed(6),+p.coords.longitude.toFixed(6)];LOC.acc=Math.round(p.coords.accuracy||0);LOC.at=Date.now();LOC.err='';LOC.asking=false;locDraw(first&&D.days.some(d=>d.stops.some(x=>x.ll&&hav(LOC.pos,x.ll)<200)));locUI();if(first&&cur>=0)show(cur,sel)},
-  e=>{LOC.asking=false;LOC.err=e.code===1?`You tapped Block (or the device has Location off). Follow the steps below for ${LHELP[BR][0]}, then turn it on again.`:e.code===3?'Still looking for a GPS fix… move near a window or outside.':'Couldn’t get your location right now.';locUI()},{enableHighAccuracy:true,maximumAge:10000,timeout:30000})}
+  e=>{LOC.asking=false;LOC.err=e.code===1?`You tapped Block (or the device has Location off). Allow location for this page in your browser settings, then turn it on again.`:e.code===3?'Still looking for a GPS fix… move near a window or outside.':'Couldn’t get your location right now.';locUI()},{enableHighAccuracy:true,maximumAge:10000,timeout:30000})}
 function locStop(){if(LOC.watch!=null&&navigator.geolocation)navigator.geolocation.clearWatch(LOC.watch);LOC.watch=null;LOC.pos=null;LOC.err='';LOC.centred=false;locDraw();locUI();if(cur>=0)show(cur,sel)}
 function locDraw(centre){REAL.maps.forEach(m=>{if(!m._v4.loc)m._v4.loc=L.layerGroup().addTo(m);const g=m._v4.loc;g.clearLayers();if(!LOC.pos)return;
  if(LOC.acc&&LOC.acc<5000)L.circle(LOC.pos,{radius:LOC.acc,color:'#1a73e8',weight:1,fillColor:'#1a73e8',fillOpacity:.12,interactive:false}).addTo(g);
@@ -1437,13 +1495,13 @@ function locHelp(open){const order=[BR,...Object.keys(LHELP).filter(k=>k!==BR)];
  return `<details class="lochelp"${open?' open':''}><summary>How to allow location on ${esc(LHELP[BR][0])}${BR==='other'?'':' (and other browsers)'}</summary><ul>${order.map((k,i)=>`<li${i?'':' class="me"'}><b>${esc(LHELP[k][0])}${i?'':' — this browser'}</b><br>${esc(LHELP[k][1])}</li>`).join('')}</ul>
  <p class="sub">Phones only allow location on pages opened from a secure web address (https://). A file opened straight from the phone’s storage usually can’t use it — put the v4 folder on a free host such as Netlify Drop or GitHub Pages and open that link on your phone.</p></details>`}
 const _locStart=locStart;
-locStart=async function(){if(!window.isSecureContext){LOC.watch=-1;LOC.err='This page isn’t on a secure address, so the browser won’t share location. Open it from an https:// link (see help below).';locUI();return}
- const st=await permState();LOC.perm=st;if(st==='denied'){LOC.watch=-1;LOC.err=`Location is blocked for this page in ${LHELP[BR][0]}. Follow the steps below to allow it, then turn it on again.`;locUI();return}
+locStart=async function(){if(!window.isSecureContext){LOC.watch=-1;LOC.err='This page isn’t on a secure address, so the browser won’t share location. Open it from an https:// link.';locUI();return}
+ const st=await permState();LOC.perm=st;if(st==='denied'){LOC.watch=-1;LOC.err=`Location is blocked for this page in ${LHELP[BR][0]}. Allow it in your browser settings, then turn it on again.`;locUI();return}
  if(st==='prompt'||st==='unknown'){LOC.asking=true;locUI()}_locStart()};
 const _locStop=locStop;locStop=function(){if(LOC.watch===-1)LOC.watch=null;_locStop()};
 const _locUI=locUI;locUI=function(){_locUI();const bad=LOC.watch!=null&&(LOC.err||!LOC.pos);
  document.querySelectorAll('.locbar').forEach(el=>{if(LOC.asking&&!LOC.pos&&!LOC.err)el.insertAdjacentHTML('beforeend','<span class="locask">Your browser will now ask to use your location — tap <b>Allow</b> (on a phone choose “While using” / “Allow this time”).</span>');
-  if(!LOC.pos)el.insertAdjacentHTML('beforeend',locHelp(bad&&!!LOC.err))})};
+  })};
 try{navigator.permissions&&navigator.permissions.query({name:'geolocation'}).then(p=>{p.onchange=()=>{LOC.perm=p.state;if(p.state==='granted'&&LOC.watch===-1){LOC.watch=null;locStart()}else locUI()}})}catch(e){}
 // ---------- step-by-step public transport (exits, line, live times) ----------
 function legEnds(d,l){const lt=toMin(l.t),st=d.stops.filter(s=>!s.off&&s.ll);let a=null,b=null;
@@ -1595,6 +1653,384 @@ const _openTabTM=openTab;openTab=function(t){_openTabTM(t);if(t==='trip'){if(TM.
 const _applyAllTM=applyAll;applyAll=function(){_applyAllTM();if(curTab==='trip')tmDraw()};
 const _locDrawTM=locDraw;locDraw=function(c){_locDrawTM(c);if(curTab==='trip'&&TM.items.length){tmNear();if(LOC.pos)tmList()}};
 if(!REAL.lib){const t0=setInterval(()=>{if(REAL.lib||REAL.ok===false){clearInterval(t0);if(curTab==='trip')tmDraw()}},500)}
+
+// ===== v6 trip data: Korea =====
+// ALT6: other places you can swap in, keyed "originalDay-originalStop" (0-based). [name, map search, cost for 2 (KRW), [lat,lng], how to get there, note]
+const ALT6={
+"0-4":[["Iho Taewoo Beach (red & white horse lighthouses)","Iho Taewoo Beach Jeju",0,[33.4979,126.4527],"Taxi ~10 min from the airport","Sunset spot near the airport"],["Sarabong Peak walk","Sarabong Jeju",0,[33.5187,126.5427],"Walk / short taxi from Jeju City centre","30-min climb, sea view over Jeju port"]],
+"0-6":[["Jeju Mokgwana (old government office)","Jeju Mokgwana",3000,[33.5131,126.5219],"Walk from Gwandeokjeong stop","Joseon-era buildings in the city centre"],["Jeju Folklore & Natural History Museum","Jeju Folklore and Natural History Museum",4000,[33.5063,126.5323],"Taxi ~5 min from Dongmun","Indoor — good if it rains"]],
+"0-9":[["Tapdong seafront walk","Tapdong Plaza Jeju",0,[33.5165,126.5230],"Walk 10 min from Dongmun","Free evening sea walk"],["Nuwemaru Street (Yeon-dong)","Nuwemaru Street Jeju",20000,[33.4878,126.4900],"Taxi ~10 min","Bars, cafes and late food near Shilla Duty Free"]],
+"1-2":[["Udo Island (ferry from Seongsan Port)","Seongsan Port Udo ferry",21000,[33.4733,126.9339],"Ferry every 30 min from Seongsan Port, ~15 min","Bring passport for the ferry form; e-bikes on the island"],["Seopjikoji coastal walk","Seopjikoji Jeju",0,[33.4243,126.9306],"Taxi ~10 min from Seongsan","Easy cliff walk, canola fields in early March"]],
+"1-3":[["Haenyeo (women divers) show","Seongsan Ilchulbong Haenyeo performance",0,[33.4596,126.9370],"Walk from Seongsan Ilchulbong exit","Usually 13:30 and 15:00 — check on the day"],["Seongeup Folk Village","Seongeup Folk Village Jeju",0,[33.3871,126.8015],"Taxi ~25 min from Seongsan","Thatched-roof village, free entry"]],
+"1-5":[["Manjanggul Lava Tube (UNESCO)","Manjanggul Cave",8000,[33.5283,126.7714],"Taxi ~15 min from Bijarim","Reopened after safety upgrades — check opening hours"],["Jeju Stone Park","Jeju Stone Park",10000,[33.4475,126.6655],"Taxi ~20 min","Indoor museum + outdoor park"]],
+"1-6":[["Gimnyeong Beach","Gimnyeong Beach Jeju",0,[33.5578,126.7590],"5 min taxi from Woljeongri","Quieter turquoise beach"],["Snoopy Garden","Snoopy Garden Jeju",38000,[33.4433,126.7790],"Taxi ~20 min","Mostly outdoor gardens, cafe inside"]],
+"2-1":[["Jeongbang Waterfall (falls into the sea)","Jeongbang Waterfall",4000,[33.2449,126.5718],"Walk 15 min from Seogwipo centre",""],["Cheonjeyeon Waterfall","Cheonjeyeon Waterfall",5000,[33.2525,126.4180],"Bus/taxi to Jungmun","Three-tier falls and an arched bridge"]],
+"2-2":[["Saeyeongyo Bridge & Saeseom islet","Saeyeongyo Bridge Seogwipo",0,[33.2385,126.5607],"Walk from Seogwipo port","Lit up at night"],["Soesokkak Estuary","Soesokkak Jeju",0,[33.2523,126.6233],"Taxi ~15 min from Seogwipo","Clear blue water, transparent kayaks"]],
+"2-4":[["Yakcheonsa Temple","Yakcheonsa Temple Jeju",0,[33.2490,126.4310],"Taxi ~5 min from Jusangjeolli","Huge temple hall, free"],["Sanbangsan & Yongmeori Coast","Yongmeori Coast Jeju",2000,[33.2338,126.3140],"Taxi ~15 min","Coast closes in high tide / strong wind"]],
+"2-5":[["Spirited Garden (bonsai garden)","Spirited Garden Jeju",30000,[33.3099,126.2898],"Taxi ~15 min",""],["Hueree Natural Park","Hueree Natural Park",26000,[33.3082,126.6342],"Taxi ~25 min from Seogwipo","Camellias + early spring flowers"]],
+"3-1":[["Yeongsil Trail (to Witse-oreum)","Yeongsil Trail Hallasan",0,[33.3606,126.4964],"Bus 240 to Yeongsil, then 2.4 km road walk or taxi","No reservation; must start before noon"],["Saebyeol Oreum (easy volcanic cone)","Saebyeol Oreum",0,[33.3657,126.3577],"Taxi ~30 min from Jeju City","30-min climb if snow closes Hallasan"]],
+"3-3":[["Hallim Park","Hallim Park Jeju",30000,[33.3894,126.2390],"Across the road from Hyeopjae","Gardens + lava caves, good in wind"],["Suwolbong Geo Trail","Suwolbong Jeju",0,[33.2958,126.1633],"Taxi ~20 min","Cliff walk at the west tip"]],
+"3-4":[["Gwakji Beach","Gwakji Beach Jeju",0,[33.4505,126.3049],"Taxi ~5 min from Aewol",""],["Iho Taewoo Beach sunset","Iho Taewoo Beach Jeju",0,[33.4979,126.4527],"On the way back to Jeju City","Horse lighthouses at sunset"]],
+"4-5":[["Yongdusan Park & Busan Tower","Busan Tower",24000,[35.1006,129.0326],"Line 1 → Nampo exit 1, escalators up","Views over the port"],["Choryang Ibagu-gil (168 stairs)","Choryang Ibagu-gil",0,[35.1180,129.0390],"Line 1 → Busan Station, walk 10 min",""]],
+"4-7":[["Bupyeong Kkangtong Night Market","Bupyeong Kkangtong Market",10000,[35.1022,129.0263],"Line 1 → Jagalchi exit 3, walk 7 min","Night stalls from about 19:30"],["Yongdusan Park night view","Yongdusan Park",0,[35.1006,129.0326],"Line 1 → Nampo exit 1",""]],
+"5-1":[["Busan X the Sky (Haeundae LCT)","Busan X the Sky",54000,[35.1607,129.1690],"Line 2 → Haeundae exit 3, walk 15 min","Indoor observatory — good in rain"],["Haeundae Beach walk","Haeundae Beach",0,[35.1587,129.1604],"Line 2 → Haeundae exit 3/5",""]],
+"5-3":[["Blueline Beach Train (Mipo → Cheongsapo)","Haeundae Blueline Park Mipo Station",14000,[35.1586,129.1700],"Line 2 → Haeundae exit 3, walk 15 min","Easier to get than the Sky Capsule"],["Dalmaji-gil & Haewoljeong walk","Haewoljeong Busan",0,[35.1580,129.1760],"Walk from Mipo","Free cliff road walk"]],
+"5-4":[["Songjeong Beach","Songjeong Beach Busan",0,[35.1786,129.1999],"Beach Train or bus from Cheongsapo",""],["The Bay 101 (Marine City)","The Bay 101 Busan",0,[35.1565,129.1520],"Line 2 → Dongbaek exit 1",""]],
+"5-6":[["The Bay 101 night view","The Bay 101 Busan",0,[35.1565,129.1520],"Line 2 → Dongbaek exit 1","Skyline reflections at night"],["Millak Waterside Park","Millak Waterside Park",0,[35.1550,129.1330],"Line 2 → Gwangan, walk 15 min","Bridge view, quieter"]],
+"6-2":[["Gyeongju National Museum","Gyeongju National Museum",0,[35.8290,129.2280],"Bus 600/602/603 or taxi","Free, indoor — the Silla gold crowns"],["Bomun Lake","Bomun Lake Gyeongju",0,[35.8420,129.2870],"Bus 10/18/700","Lakeside walk"]],
+"6-3":[["Gyochon Hanok Village","Gyochon Traditional Village Gyeongju",0,[35.8290,129.2150],"Walk from Woljeonggyo",""],["Bunhwangsa Temple","Bunhwangsa Gyeongju",0,[35.8400,129.2340],"Taxi ~5 min from Hwangnidan-gil","Stone pagoda from 634 AD"]],
+"6-5":[["Woljeonggyo Bridge","Woljeonggyo Bridge",0,[35.8291,129.2185],"Walk 10 min from Daereungwon",""],["Gyochon Hanok Village","Gyochon Traditional Village Gyeongju",0,[35.8290,129.2150],"Walk 10 min",""]],
+"6-6":[["Gyochon Hanok Village cafes","Gyochon Traditional Village Gyeongju",15000,[35.8290,129.2150],"Walk 10 min",""],["Cheomseongdae fields walk","Cheomseongdae",0,[35.8347,129.2190],"Walk 5 min",""]],
+"6-7":[["Woljeonggyo Bridge at night","Woljeonggyo Bridge",0,[35.8291,129.2185],"Walk 15 min","Lit up after sunset"],["Cheomseongdae at night","Cheomseongdae",0,[35.8347,129.2190],"Walk 10 min",""]],
+"7-1":[["Yeongdo Bridge (lifts at 14:00)","Yeongdo Bridge Busan",0,[35.0956,129.0360],"Line 1 → Nampo exit 6","Bridge lifts once a day, 14:00–14:15"],["Choryang Ibagu-gil","Choryang Ibagu-gil",0,[35.1180,129.0390],"Line 1 → Busan Station",""]],
+"7-3":[["Oryukdo Skywalk","Oryukdo Skywalk",0,[35.1004,129.1240],"Bus 27/131 from Kyungsung Univ. (Line 2)","Glass walkway over the sea"],["Igidae Coastal Walk","Igidae Park Busan",0,[35.1236,129.1197],"Bus from Namcheon (Line 2) or taxi","Cliff path, views to Haeundae"]],
+"7-4":[["Amnam Park","Amnam Park Busan",0,[35.0650,129.0170],"Bus 7/9 to Songdo, walk",""],["Busan Cinema Center","Busan Cinema Center",0,[35.1712,129.1271],"Line 2 → Centum City","Giant lit roof at night"]],
+"7-6":[["Jeonpo Cafe Street","Jeonpo Cafe Street Busan",15000,[35.1550,129.0650],"Line 2 → Jeonpo",""],["Shinsegae Centum City (world's biggest dept store)","Shinsegae Centum City",0,[35.1690,129.1290],"Line 2 → Centum City, direct exit","Spa Land inside (extra)"]],
+"8-4":[["Samcheong-dong-gil","Samcheong-dong Seoul",0,[37.5830,126.9810],"Line 3 → Anguk exit 1, walk 10 min",""],["Insadong","Insadong Seoul",0,[37.5740,126.9850],"Line 3 → Anguk exit 6",""]],
+"8-5":[["Deoksugung Palace","Deoksugung",2000,[37.5658,126.9751],"Line 1/2 → City Hall exit 2","Closed Mondays"],["National Folk Museum","National Folk Museum of Korea",0,[37.5818,126.9790],"Inside Gyeongbokgung grounds","Free, indoor"]],
+"8-7":[["Gwanghwamun Square at night","Gwanghwamun Square",0,[37.5720,126.9769],"Line 5 → Gwanghwamun exit 2",""],["Seoullo 7017 skywalk","Seoullo 7017",0,[37.5560,126.9700],"Line 1/4 → Seoul Station",""]],
+"9-1":[["Deoksugung Palace","Deoksugung",2000,[37.5658,126.9751],"Line 1/2 → City Hall exit 2","Closed Mondays"],["Myeongdong Cathedral","Myeongdong Cathedral",0,[37.5633,126.9873],"Line 4 → Myeongdong exit 8",""]],
+"9-2":[["Walk up Namsan (no cable car)","Namsan Park walking trail",0,[37.5530,126.9850],"Start near Myeongdong exit 3","~40 min uphill; skips the cable car queue"],["Ihwa Mural Village & Naksan Park","Naksan Park",0,[37.5806,127.0075],"Line 4 → Hyehwa exit 2, walk 15 min",""]],
+"9-4":[["Insadong (tea houses, crafts)","Insadong Seoul",0,[37.5740,126.9850],"Line 3 → Anguk exit 6",""],["Lotte Department Store Main (Sogong)","Lotte Department Store Main Seoul",0,[37.5647,126.9817],"Line 2 → Euljiro 1-ga, direct exit","Duty-free on 9–12F"]],
+"9-5":[["Seoullo 7017 skywalk","Seoullo 7017",0,[37.5560,126.9700],"Line 1/4 → Seoul Station",""],["Deoksugung stone-wall road","Deoksugung Doldam-gil",0,[37.5650,126.9750],"Line 1/2 → City Hall exit 1",""]],
+"9-7":[["Naksan Park city-wall night walk","Naksan Park",0,[37.5806,127.0075],"Line 4 → Hyehwa exit 2",""],["Cheonggyecheon Stream","Cheonggyecheon Stream",0,[37.569,126.978],"Line 5 → Gwanghwamun exit 5",""]],
+"10-1":[["Changgyeonggung Palace","Changgyeonggung",2000,[37.5788,126.9950],"Line 4 → Hyehwa exit 4, walk 15 min","Closed Mondays; no booking needed"],["Jongmyo Shrine","Jongmyo Shrine",2000,[37.5744,126.9941],"Line 1/3/5 → Jongno 3-ga exit 11","Closed Tuesdays; guided tours on weekdays"]],
+"10-3":[["Mangwon Hangang Park","Mangwon Hangang Park",0,[37.5550,126.8950],"Line 6 → Mangwon exit 1, walk 15 min",""],["Sinchon & Ewha Womans Univ.","Ewha Womans University",0,[37.5619,126.9468],"Line 2 → Ewha Womans Univ. exit 2",""]],
+"10-5":[["Hapjeong cafes","Hapjeong Seoul",15000,[37.5490,126.9140],"Line 2/6 → Hapjeong exit 7",""],["Yeonnam-dong night walk","Yeonnam-dong Seoul",0,[37.5620,126.9250],"Line 2 → Hongik Univ. exit 3",""]],
+"11-2":[["Petite France","Petite France Gapyeong",24000,[37.7180,127.4960],"Gapyeong City Tour Bus from Gapyeong Stn",""],["Gangchon Rail Bike","Gangchon Rail Park",40000,[37.8170,127.6230],"ITX one stop to Gimyujeong","Book a time slot; price per 2-seat bike"]],
+"11-4":[["Petite France","Petite France Gapyeong",24000,[37.7180,127.4960],"Gapyeong City Tour Bus",""],["Gapyeong Rail Park","Gapyeong Rail Park",30000,[37.8160,127.5180],"Walk/taxi from Gapyeong Stn",""]],
+"12-1":[["Seolleung & Jeongneung Royal Tombs","Seolleung Jeongneung",2000,[37.5087,127.0490],"Line 2 → Seolleung exit 8","Closed Mondays"],["COEX Aquarium","COEX Aquarium",66000,[37.5128,127.0590],"Line 2 → Samseong exit 5/6",""]],
+"12-2":[["Seolleung & Jeongneung Royal Tombs","Seolleung Jeongneung",2000,[37.5087,127.0490],"Line 2 → Seolleung exit 8",""],["COEX Aquarium","COEX Aquarium",66000,[37.5128,127.0590],"Inside COEX",""]],
+"12-4":[["Lotte World (theme park)","Lotte World Seoul",124000,[37.5111,127.0981],"Line 2/8 → Jamsil exit 4","Indoor park — good in rain"],["Olympic Park","Olympic Park Seoul",0,[37.5207,127.1216],"Line 5 → Olympic Park exit 3","Free, big lawns"]],
+"13-1":[["Ttukseom Hangang Park","Ttukseom Hangang Park",0,[37.5292,127.0700],"Line 7 → Ttukseom Resort exit 2",""],["Common Ground (container mall)","Common Ground Seoul",0,[37.5413,127.0661],"Line 2/7 → Konkuk Univ. exit 6",""]],
+"13-3":[["Ttukseom Hangang Park","Ttukseom Hangang Park",0,[37.5292,127.0700],"Line 7 → Ttukseom Resort exit 2",""],["Seoul Children's Grand Park","Children's Grand Park Seoul",0,[37.5480,127.0740],"Line 7 → Children's Grand Park exit 1",""]],
+"13-4":[["Noryangjin Fish Market","Noryangjin Fish Market",40000,[37.5133,126.9406],"Line 1/9 → Noryangjin exit 7","Pick seafood, eat upstairs"],["IFC Mall Yeouido","IFC Mall Seoul",0,[37.5251,126.9259],"Line 5 → Yeouido exit 3",""]],
+"13-6":[["Yeouido Hangang Park picnic","Yeouido Hangang Park",0,[37.5284,126.933],"Line 5 → Yeouinaru exit 2","Free; Banpo rainbow fountain doesn't run in March"],["N Seoul Tower at night","N Seoul Tower",60000,[37.5512,126.9882],"Namsan bus 01A / 01B",""]],
+"14-1":[["Yeonnam-dong","Yeonnam-dong Seoul",0,[37.5620,126.9250],"Line 2 → Hongik Univ. exit 3",""],["Sinchon / Ewha shopping","Ewha Womans University",0,[37.5619,126.9468],"Line 2 → Ewha Womans Univ. exit 2",""]],
+"14-4":[["Mangwon Hangang Park","Mangwon Hangang Park",0,[37.5550,126.8950],"Line 6 → Mangwon exit 1",""],["Hapjeong cafes","Hapjeong Seoul",15000,[37.5490,126.9140],"Line 2/6 → Hapjeong exit 7",""]]
+};
+// GO6: nearest line / bus to reach each planned place (and each hotel)
+const GO6={
+"Jeju Goyo Walk Jeju":"Jeju city bus to Dongmun Rotary, or taxi","Jeju Goyo Walk":"Jeju city bus to Dongmun Rotary, or taxi",
+"Yongduam Rock Jeju":"City bus to Yongdam Rotary, or 10-min taxi","Dongmun Market Jeju":"Bus to Dongmun Rotary","Dongmun Night Market Jeju":"Bus to Dongmun Rotary (Gate 8)",
+"Seongsan Ilchulbong":"Bus 201 (coastal road) or 211 / 212 to Seongsan Ilchulbong entrance","Gwangchigi Beach Jeju":"Walk 10 min from Seongsan Ilchulbong","Bijarim Forest Jeju":"Bus 260 or taxi","Woljeongri Beach Jeju":"Bus 201 (coastal road)","Hamdeok Beach Jeju":"Bus 201 (coastal road)",
+"Cheonjiyeon Waterfall":"Seogwipo city bus, or walk 15 min from Olle Market","Oedolgae Rock Jeju":"Seogwipo city bus to Oedolgae, or taxi","Seogwipo Maeil Olle Market":"Seogwipo city bus / airport limousine 600","Jusangjeolli Cliff Jeju":"Bus to Jungmun / taxi","Camellia Hill Jeju":"Taxi ~15 min from Jungmun",
+"Eorimok Trail Hallasan":"Bus 240 from Jeju Bus Terminal to Eorimok","Osulloc Tea Museum Jeju":"Bus 784 / taxi","Hyeopjae Beach Jeju":"Bus 202 (west coastal road)","Aewol Haean-ro Jeju":"Bus 202 (west coastal road)","Black Pork Street Jeju":"Bus to Dongmun Rotary",
+"Seomyeon Station Busan":"Busan Metro Line 1 / 2 → Seomyeon","Toyoko Inn Busan Seomyeon":"Busan Metro Line 1 / 2 → Seomyeon","Gamcheon Culture Village":"Line 1 → Toseong exit 6, then village bus 1-1, 2 or 2-2 up the hill","Jagalchi Fish Market":"Line 1 → Jagalchi exit 10","BIFF Square Busan":"Line 1 → Jagalchi exit 7 or Nampo exit 1",
+"Haedong Yonggungsa Temple":"Line 2 → Haeundae, then bus 181 to Yonggungsa Temple stop (+10 min walk)","Haeundae Market":"Line 2 → Haeundae exit 3/5","Haeundae Blueline Park Mipo Station":"Line 2 → Haeundae exit 3, walk 15 min to Mipo","Cheongsapo Daritdol Skywalk":"Sky Capsule / Beach Train to Cheongsapo, or taxi","Gwangalli Beach":"Line 2 → Gwangan exit 3/5 or Geumnyeonsan exit 1/3",
+"Huinnyeoul Culture Village":"Line 1 → Nampo exit 6, then bus 7, 71 or 508 to Huinnyeoul Culture Village","Taejongdae Busan":"Bus 8, 30, 66, 88 or 101 from Nampo to Taejongdae terminus","Songdo Beach Busan":"Bus 7, 9, 26, 30 or 71 from Nampo to Songdo Beach","Lotte Department Store Busan Main":"Line 1 / 2 → Seomyeon (direct exit)","Seomyeon Food Alley Busan":"Line 1 / 2 → Seomyeon","Jeonpo Cafe Street Busan":"Line 2 → Jeonpo",
+"Singyeongju Station":"Gyeongju bus 50, 51, 70 or 700 (or KTX from Busan)","Bulguksa Temple":"Bus 700 from Singyeongju Stn, or bus 10 / 11 from town","Seokguram Grotto":"Bus 12 from Bulguksa (about hourly)","Daereungwon Tomb Complex":"Bus 50 / 51 / 70 / 700 to Daereungwon","Hwangnidan-gil Gyeongju":"Bus 50 / 51 / 70 / 700 to Daereungwon, walk 5 min","Donggung Palace and Wolji Pond":"Walk 15 min from Daereungwon (or bus 11)",
+"Busan Station":"Line 1 → Busan Station","Tosokchon Samgyetang Seoul":"Line 3 → Gyeongbokgung exit 2","Uhoostay Myeongdong Guesthouse":"Line 4 → Myeongdong (or Line 2 Euljiro 1-ga)","Bukchon Hanok Village":"Line 3 → Anguk exit 2","Gyeongbokgung Palace":"Line 3 → Gyeongbokgung exit 5","Ikseon-dong Hanok Street":"Line 1 / 3 / 5 → Jongno 3-ga exit 4 or 6","Cheonggyecheon Stream":"Line 5 → Gwanghwamun exit 5, or Line 1 → Jonggak",
+"Isaac Toast Myeongdong":"Line 4 → Myeongdong exit 6","Namsangol Hanok Village":"Line 3 / 4 → Chungmuro exit 3 or 4","N Seoul Tower":"Namsan cable car (walk from Myeongdong exit 3) or Namsan bus 01A / 01B","Myeongdong Kyoja":"Line 4 → Myeongdong exit 8","Myeongdong Shopping Street":"Line 4 → Myeongdong exit 6","Namdaemun Market":"Line 4 → Hoehyeon exit 5","Gwangjang Market":"Line 1 → Jongno 5-ga exit 7 or 8","Dongdaemun Design Plaza":"Line 2 / 4 / 5 → Dongdaemun History & Culture Park exit 1",
+"Myeongdong cafe":"Line 4 → Myeongdong","Changdeokgung Palace":"Line 3 → Anguk exit 3, walk 5 min","Jinokhwa Halmae Wonjo Dakhanmari":"Line 1 / 4 → Dongdaemun exit 9","Gyeongui Line Forest Park Yeonnam":"Line 2 / AREX → Hongik Univ. exit 3","Hongdae Samgyeopsal":"Line 2 → Hongik Univ. exit 9","Hongdae Walking Street":"Line 2 → Hongik Univ. exit 9",
+"Yongsan Station":"Line 1 / Gyeongui-Jungang → Yongsan","Gapyeong Station":"ITX-Cheongchun from Yongsan / Cheongnyangni","Nami Island":"From Gapyeong Stn: taxi 5 min or Gapyeong City Tour Bus to the Nami ferry wharf","Nami Island dakgalbi":"Walk from the Nami ferry wharf","Garden of Morning Calm":"Gapyeong City Tour Bus, or taxi ~20 min from Cheongpyeong Stn","Euljiro Nogari Alley":"Line 2 / 3 → Euljiro 3-ga exit 3 or 4",
+"Gangnam cafe":"Line 2 → Samseong","Starfield Library COEX":"Line 2 → Samseong exit 5 / 6 (or Line 9 Bongeunsa)","Bongeunsa Temple":"Line 9 → Bongeunsa exit 1","COEX Mall":"Line 2 → Samseong exit 5 / 6","Lotte World Tower Seoul Sky":"Line 2 / 8 → Jamsil exit 1 or 2","Jamsil galbi restaurant":"Line 2 / 8 → Jamsil",
+"Seongsu-dong cafe street":"Line 2 → Seongsu exit 3","Seongsu-dong":"Line 2 → Seongsu exit 3","Seongsu-dong restaurant":"Line 2 → Seongsu exit 3","Seoul Forest":"Suin-Bundang Line → Seoul Forest exit 3","The Hyundai Seoul":"Line 5 / 9 → Yeouido exit 3","Yeouido Hangang Park":"Line 5 → Yeouinaru exit 2","Eland Cruise Yeouido":"Line 5 → Yeouinaru exit 3",
+"Mangwon Market":"Line 6 → Mangwon exit 2","Hongdae Shopping Street":"Line 2 → Hongik Univ. exit 9","Hongdae kimchi jjigae":"Line 2 → Hongik Univ.","Gyeongui Line Book Street":"Line 2 / AREX → Hongik Univ. exit 6","Hongik University Station AREX":"AREX → Hongik Univ.","Incheon International Airport Terminal 1":"AREX → Incheon Airport T1","Darakhyu Incheon Airport":"AREX → Incheon Airport T1 (Darakhyu is inside the terminal)","Darakhyu Incheon Airport T1":"AREX → Incheon Airport T1"
+};
+// Places closed on one weekday (0 = Sunday ... 6 = Saturday)
+const CLOSED6={"Gyeongbokgung Palace":2,"Changdeokgung Palace":1,"Changgyeonggung":1,"Deoksugung":1,"Jongmyo Shrine":2,"Seolleung Jeongneung":1,"Namsangol Hanok Village":1};
+// BOOK6: tickets to buy early. od = original day it belongs to (follows the day if you move it); lead = days before that day when sales open
+const BOOK6=[
+{od:-1,t:'Korea e-Arrival Card (free)',lead:3,abs:'2027-02-24',why:'Needed for immigration. Submit in the 3 days (72 h) before you land. Singapore passports do NOT need a K-ETA — the exemption runs to 31 Dec 2027.',url:'https://www.e-arrivalcard.go.kr/',pri:'later'},
+{od:0,t:'Flights Singapore → Jeju and Incheon → Singapore',lead:0,why:'If not booked yet, book now — fares rise as March fills.',url:'https://www.google.com/travel/flights',pri:'now'},
+{od:4,t:'Flight Jeju → Busan (3 Mar)',lead:0,why:'~1 hr domestic hop (Korean Air, Jeju Air, Jin Air, Air Busan). Cheapest early; morning flights fill first.',url:'https://www.google.com/travel/flights',pri:'now'},
+{od:1,t:'Jeju rental car + International Driving Permit',lead:30,by:true,why:'If you drive on Day 2: book the car a month ahead and get an IDP from the AA Singapore before you fly — rental desks refuse a Singapore licence alone.',url:'https://www.klook.com/en-SG/car-rentals/',pri:'soon'},
+{od:5,t:'Haeundae Blueline Park Sky Capsule',lead:30,approx:true,why:'Sells out weeks ahead, especially afternoon slots. Book the moment your date opens; the Beach Train is the fallback.',url:'https://www.bluelinepark.com/eng/',pri:'soon'},
+{od:6,t:'KTX Busan → Singyeongju and back (Gyeongju day)',lead:60,at:'07:00 KST',why:'Korail now sells seats 2 months ahead (changed Oct 2026). Weekday trains are rarely sold out, but morning seats go first.',url:'https://www.korail.com/global',pri:'soon'},
+{od:8,t:'KTX Busan → Seoul (moving day)',lead:60,at:'07:00 KST',why:'Sunday train with luggage — book as soon as it opens. Trip.com often sells the same train ~10% cheaper.',url:'https://www.korail.com/global',pri:'soon'},
+{od:11,t:'ITX-Cheongchun Yongsan → Gapyeong and back',lead:60,at:'07:00 KST',why:'Reserved seats only; morning trains fill. Book both ways.',url:'https://www.korail.com/global',pri:'soon'},
+{od:10,t:'Changdeokgung Secret Garden tour',lead:6,at:'10:00 KST (09:00 Singapore)',why:'Only 50 online places per session, released 6 days ahead at 10:00 Korea time. English tours go first.',url:'https://eng.royalpalace.go.kr/',pri:'later'},
+{od:11,t:'Nami Island ticket',lead:1,why:'Buy online or at the wharf on the day — no need to book far ahead.',url:'https://namisum.com/en/',pri:'later'},
+{od:12,t:'Lotte World Tower Seoul Sky',lead:3,why:'Optional: book a sunset slot a few days ahead if the weather looks clear.',url:'https://seoulsky.lotteworld.com/',pri:'later'},
+{od:13,t:'Han River cruise',lead:1,why:'Buy on the day or a day ahead; check it runs if windy.',url:'https://www.elandcruise.com/',pri:'later'},
+{od:-1,t:'eSIM + T-money card',lead:7,abs:'2027-02-20',why:'eSIM: install before you fly. T-money: buy at any convenience store at Jeju Airport.',url:'https://www.klook.com/en-SG/activity/109354-south-korea-esim-high-speed-internet-qr-code-voucher/',pri:'later'},
+{od:3,t:'Hallasan Eorimok Trail',lead:0,why:'No reservation needed (only the summit trails need one). Start before noon — rangers close the trail entrance after that, and in snow you need crampons.',url:'https://www.jeju.go.kr/hallasan/index.htm',pri:'info'}
+];
+// ANN6: announcements (checked 5 Dec 2026). od = trip day it affects, or -1 for the whole trip
+const ANN6=[
+{d:'2026-12-05',od:-1,lv:'ok',t:'No K-ETA needed for Singapore passports in 2027',b:'Korea extended the K-ETA exemption to 31 Dec 2027. You still submit the free e-Arrival Card in the 3 days before you land.',src:'https://littlebigreddot.com/korea-k-eta-exemption-2027-singapore-travellers/'},
+{d:'2026-10-01',od:-1,lv:'info',t:'KTX tickets now open 2 months ahead',b:'Korail doubled the booking window from 1 to 2 months from 1 Oct 2026, so your KTX and ITX seats open in early January — see Book early.',src:'https://blog.namanecard.com/en/ktx-booking-window-two-months-2026/'},
+{d:'2026-12-05',od:9,lv:'warn',t:'Namsan: cable car only, expect queues',b:'The planned Namsan gondola is blocked in court, so the old two-cabin cable car is still the only lift — waits of 1–2 hours happen on busy days. Go early, or take Namsan bus 01A / 01B or walk up.',src:'https://www.koreatimes.co.kr/amp/southkorea/society/20251219/court-halts-seoul-citys-mount-nam-gondola-project'},
+{d:'2026-12-05',od:-1,lv:'info',t:'Palace closing days',b:'Gyeongbokgung and Jongmyo close on Tuesdays; Changdeokgung, Changgyeonggung and Deoksugung close on Mondays. If you move days around, the route warns you when a palace lands on its closed day.',src:'https://eng.royalpalace.go.kr/'},
+{d:'2026-09-29',od:13,lv:'info',t:'Han River bus fares change in 2027',b:'Seoul plans higher weekend/holiday fares and an advance-booking system for the Han River bus in 2027. Your Day 14 cruise is the Eland cruise (separate), but check if you switch to the Han River bus.',src:'https://mbiz.heraldcorp.com/article/10887196'},
+{d:'2025-06-28',od:-1,lv:'info',t:'Seoul subway base fare is 1,550 KRW',b:'Card fare since June 2025. Top up T-money with a little extra for Seoul days.',src:'https://view.asiae.co.kr/en/article/2025062814422846314'}
+];
+// AIR6: Airbnb options per stay (index = Hotels tab order)
+const AIR6=[
+{q:'Jeju-si, Jeju-do, South Korea',in:'2027-02-27',out:'2027-03-03',areas:[['Ildo-dong / Dongmun Market','Walk to the market and Black Pork Street; 15 min taxi to the airport'],['Yeon-dong / Nohyeong','Restaurants, duty-free, 10 min to the airport; buses to everywhere'],['Tapdong seafront','Sea views, close to Dongmun']]},
+{q:'Seomyeon, Busan, South Korea',in:'2027-03-03',out:'2027-03-07',areas:[['Seomyeon','Line 1/2 interchange — best for Gamcheon, Busan Station and Haeundae'],['Jeonpo','Cafe street, one stop from Seomyeon'],['Haeundae','Beach and Blueline Park on the doorstep, but 40 min to Busan Station']]},
+{q:'Myeongdong, Seoul, South Korea',in:'2027-03-07',out:'2027-03-13',areas:[['Myeongdong / Euljiro','Your current base — walk to Namsan, Line 2 and 4'],['Hongdae / Yeonnam','Most Airbnbs in Seoul, AREX straight to the airport on your last day'],['Jongno / Ikseon-dong','Hanok stays, walk to the palaces']]},
+{q:'Unseo-dong, Incheon, South Korea',in:'2027-03-13',out:'2027-03-14',areas:[['Unseo-dong','One AREX stop from the airport; few Airbnbs — the in-terminal capsule is usually easier']]}
+];
+const AIRNOTE6='Korea has been delisting unregistered short-term rentals: pick a listing that shows a business registration / licence number and has recent reviews.';
+const NEWS6=[['VisitKorea travel alerts','https://english.visitkorea.or.kr/'],['Royal palaces notices','https://eng.royalpalace.go.kr/'],['Korail notices','https://www.korail.com/global'],['Hallasan trail status','https://www.jeju.go.kr/hallasan/index.htm'],['Korea Meteorological Administration','https://www.weather.go.kr/w/eng/index.do']];
+// ARRIVE6: what to do when you reach the entrance (planned places)
+const ARRIVE6={
+"Jeju International Airport":["After customs, turn right for CU / GS25 — buy T-money and top up 10,000 KRW each","eSIM: switch it on before leaving the arrivals hall (free Wi-Fi)","Taxis: rank outside Gate 3; Kakao T works with a foreign card once set up"],
+"Yongduam Rock Jeju":["Walk down the stairs to the left of the car park for the 'dragon head' side view","Haenyeo sometimes sell fresh seafood on the rocks — cash only","Continue east 5 min to Yongyeon suspension bridge"],
+"Dongmun Market Jeju":["Enter by Gate 8 for the food alley (hallabong juice, abalone gimbap)","Tangerines: tasting is free, prices go down near closing","Most stalls take card; small snack stalls prefer cash"],
+"Dongmun Night Market Jeju":["Night stalls set up at Gate 8 from about 18:00","Grab a number at popular stalls and keep walking — they call it out","Bring cash for the smaller stalls"],
+"Seongsan Ilchulbong":["Ticket office at the bottom (card OK); the climb takes ~25 min up","Keep left at the fork for the up-trail; the down-trail is separate","Toilets only at the bottom — go before the climb","After: haenyeo show area is down the steps to the left of the exit"],
+"Gwangchigi Beach Jeju":["Best at low tide — the green mossy rocks appear","Canola fields: small entry fee (cash) for photo spots","Walk along the beach towards Seongsan for the classic view"],
+"Bijarim Forest Jeju":["Buy tickets at the gate; trail loop is ~1 hr on flat volcanic gravel","Keep to the A course for the 800-year-old tree","Insect spray not needed in March; wear trainers"],
+"Woljeongri Beach Jeju":["Cafes line the road — upstairs seats have sea views","Windy: hold onto hats, find a cafe with a glass front"],
+"Cheonjiyeon Waterfall":["Ticket gate at the car park; flat 10-min walk to the falls","Look for mandarin fish in the stream","Lit up at night until 22:00 if you come back later"],
+"Oedolgae Rock Jeju":["Viewing deck is 5 min from the bus stop; Olle Trail 7 starts here","Walk west along the trail for 20–30 min for the best cliffs","Small shops at the car park for drinks"],
+"Seogwipo Maeil Olle Market":["Enter from the main road; food stalls in the centre aisle","Try: hallabong juice, abalone gimbap, fried chicken in a cup","Seating area in the middle of the market"],
+"Jusangjeolli Cliff Jeju":["Ticket booth at the car park (card OK); 5-min walk to the platform","High waves splash the columns — best on windy days","Toilets at the car park"],
+"Camellia Hill Jeju":["Pick up a map at the gate; walk the outer loop clockwise","Late-season camellias are at the back, near the greenhouses","Allow 1–1.5 hr"],
+"Eorimok Trail Hallasan":["Check the board at the visitor centre — the trail closes to new hikers at noon (earlier in snow)","Rent / buy crampons at the shop if there's snow","Toilets at the start and at Witse-oreum shelter","Bring water and snacks — nothing on the trail"],
+"Osulloc Tea Museum Jeju":["Free entry; the cafe queue is on the right — order the green tea roll cake","Walk out the back to the tea fields for photos","Innisfree house is next door"],
+"Hyeopjae Beach Jeju":["Walk to the south end for the view of Biyangdo island","Toilets and showers near the car park","Hallim Park is across the road if it's too windy"],
+"Gamcheon Culture Village":["Buy the stamp map (about 2,000 KRW) at the info centre near the top bus stop","Walk downhill — start at the top, finish at Toseong Station","The Little Prince statue is the busiest photo spot — go early"],
+"Jagalchi Fish Market":["Ground floor: choose your fish and pay; they send it upstairs","Upstairs: pay a table charge + cooking fee (spicy soup with the bones)","Ask the price per kg before they scoop"],
+"BIFF Square Busan":["Ssiat-hotteok carts are in the middle of the square — queue moves fast","Gukje Market is just across the road for snacks and cheap goods"],
+"Haedong Yonggungsa Temple":["From the bus stop, walk the 'zodiac statue' road downhill (10 min)","108 steps down to the temple — the sea view is at the bottom","Free; donations welcome. Busy on weekends after 11:00"],
+"Haeundae Blueline Park Mipo Station":["Collect / show your Sky Capsule QR at the Mipo station counter 10 min before your slot","Capsules go one way — walk or take the Beach Train back","Sit on the sea-facing side"],
+"Cheongsapo Daritdol Skywalk":["Free; slippers/shoe covers may be given on the glass floor","Lighthouses (red & white) are on the breakwater next to it"],
+"Gwangalli Beach":["Bridge lights from sunset to midnight; drone show on Saturdays (check time)","Best view from the middle of the beach or the Millak side"],
+"Bulguksa Temple":["Ticket office at the main gate; free since 2023 for cultural heritage sites","Walk straight to the double stone staircases, then the two pagodas","Bus 12 to Seokguram leaves from the stop below the car park"],
+"Seokguram Grotto":["From the car park it's a 15-min walk on a forest path","No photos inside the grotto","Last bus back down — check the times at the stop"],
+"Daereungwon Tomb Complex":["Go inside Cheonmachong tomb (the only one you can enter)","The famous magnolia tree between two tombs is near the back gate","Cheomseongdae is a 5-min walk out of the east gate"],
+"Hwangnidan-gil Gyeongju":["Gyeongju bread (Hwangnam-ppang) shop is at the north end — buy a box for the train","Cafes upstairs have tomb views"],
+"Donggung Palace and Wolji Pond":["Arrive just before sunset — the lights come on at dusk","Walk anticlockwise round the pond for the classic reflection shot","Ticket booth closes before the site — check the board"],
+"Huinnyeoul Culture Village":["Walk the cliff lane west to east; tunnel photo spot at the end","Steps down to the coastal path — steep, wear trainers"],
+"Taejongdae Busan":["Buy Danubi train tickets at the booth at the entrance (cash and card)","Get off at Yeongdo Lighthouse stop, walk down to the rocks","Allow 2 hr"],
+"Songdo Beach Busan":["Cloud Trail (sea walkway) is free — starts at the east end","Air Cruise cable car: choose Crystal cabin (glass floor) for a bit more"],
+"Bukchon Hanok Village":["Quiet zone: residents live here — no loud talking; visiting hours 10:00–17:00","Best lanes: Bukchon-ro 11-gil (the famous slope)","Walk downhill towards Insadong or Anguk to finish"],
+"Gyeongbokgung Palace":["Guard-changing ceremony at the main gate at 10:00 and 14:00","Wearing a hanbok = free entry; rental shops are near exit 4","Head to Gyeonghoeru pavilion and Hyangwonjeong at the back","Closed Tuesdays"],
+"Cheonggyecheon Stream":["Start at Cheonggye Plaza (the shell sculpture) and walk east","Steps down to the water every few hundred metres"],
+"Namsangol Hanok Village":["Free; enter from the main gate near Chungmuro exit 3/4","Traditional games in the yard; time capsule square at the back","Closed Mondays"],
+"N Seoul Tower":["Cable car station: walk up from Myeongdong exit 3 (or take the slope lift)","Buy observatory tickets on the 1st floor of the tower","Love locks are on the roof terrace — free"],
+"Myeongdong Shopping Street":["Olive Young flagship on the main street; show passport for tax-free over 15,000 KRW","Street food carts come out from about 16:00"],
+"Namdaemun Market":["Enter from Gate 2; the kalguksu alley is a good snack stop","Many shops close Sundays"],
+"Gwangjang Market":["Head to the centre crossing for bindaetteok and yukhoe stalls","Pay at the stall; seats are at the counter","Mayak gimbap stalls are on the east side"],
+"Dongdaemun Design Plaza":["LED rose garden lights up after dark (seasonal)","Walk the roof path for views","Night shopping malls across the road open late"],
+"Changdeokgung Palace":["Show your Secret Garden QR at the separate Hamyangmun gate 10 min before your slot","Buy the palace entry at the main gate first (both tickets needed)","Closed Mondays"],
+"Gyeongui Line Forest Park Yeonnam":["Start at Hongik Univ. exit 3 and walk north along the old railway","Cafes on both sides; best in late afternoon"],
+"Hongdae Walking Street":["Buskers from about 18:00 on the main street","Photo booths and claw-machine shops everywhere"],
+"Nami Island":["Show your ticket at the wharf; ferry every 10–20 min","Rent a bike for the main avenue of trees","Last ferry back — check the board when you arrive"],
+"Garden of Morning Calm":["Allow 1.5–2 hr; follow the numbered route","Winter lights (Lighting Festival) run into March — stay till dusk if open"],
+"Starfield Library COEX":["Free; go up to the 2nd floor for the full shelf view","Busiest after 12:00"],
+"Bongeunsa Temple":["Free; the giant Maitreya Buddha is up the hill at the back","Quiet tea house near the entrance"],
+"Lotte World Tower Seoul Sky":["Ticket office on B1; show your QR for the timed lift","Sky Deck (glass floor) is on the 118th floor","Seokchon Lake walk is right outside"],
+"Seongsu-dong":["Pop-up stores open around 11:00–12:00","Start at Seongsu exit 3 and wander the side streets"],
+"Seoul Forest":["Deer enclosure and Butterfly garden in the centre","Rent a bike near the main entrance"],
+"The Hyundai Seoul":["Indoor garden on the 5th floor (Sounds Forest)","Food hall on B1"],
+"Eland Cruise Yeouido":["Pier 1 at Yeouinaru exit 3; arrive 20 min early","Sit on the upper deck — bring a jacket"],
+"Hongdae Shopping Street":["Daiso, Olive Young and character shops around the main street","Tax-free with passport"],
+"Gyeongui Line Book Street":["Free; small bookshop pavilions along the old tracks"],
+"_":[]
+};
+const ARRIVE_T6={Breakfast:["Ask for the English menu or point at photos","Many places: order and pay at the counter or kiosk first"],Lunch:["Peak queue 12:00–13:00 — arrive a bit early","Water and side dishes are free and refilled"],Dinner:["Popular BBQ places: write your name on the waiting list at the door","Staff usually grill for you — let them"],Cafe:["Order at the counter; take the buzzer","Upstairs or window seats have the views"],Night:["Bring cash for small stalls","Check the last subway / bus time before you settle in"],Sight:["Check the ticket board for last entry and closing time","Look for the toilet near the entrance before you start"]};
+
+
+// =====================================================================
+// v6: back-to-hotel route, place swap drop-downs, move days (undo/reset),
+//     bus / line numbers, "when you get there" tips, Book early, Announcements, Airbnb
+// =====================================================================
+const esc6=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let SP6=LS.get('placepick',{});
+const altKey6=(di,s)=>s&&s.oi!=null&&!s.cid&&!s.home?`${OD(di)}-${s.oi}`:null;
+const DUR6={Night:90,Dinner:75,Lunch:60,Breakfast:45,Cafe:60,Sight:90};
+const MEAL6=['Breakfast','Lunch','Dinner'];
+
+// ---------- place swaps (sights) ----------
+const _applyPicks6=applyPicks;
+applyPicks=function(d,di){_applyPicks6(d,di);
+ d.stops.forEach(s=>{const key=altKey6(di,s);if(!key||s.off)return;const k=+SP6[key]||0,a=(ALT6[key]||[])[k-1];if(!k||!a)return;
+  const nk=scale(a[2]||0);d.cost+=nk-s.krw;
+  const g=GEO[a[1]];const ll=a[3]||(Array.isArray(g)?g:null);if(!ll)geocode(a[1],CFG.ctry);
+  Object.assign(s,{what:a[0],place:a[1],krw:nk,notes:(a[5]?a[5]+' · ':'')+'Your pick (swapped from the plan)',hours:'',ll:ll||s.ll,pick:true,swap:true,go:a[4]||''})})};
+
+// ---------- back to the hotel at the end of every day ----------
+function hotelLL6(d,days){if(!d.hotel||d.hotel==='-')return null;if(d.hotelLL)return d.hotelLL;
+ for(const x of days)for(const s of x.stops)if(s.ll&&s.type==='Hotel'&&sameName(s.place,d.hotel))return s.ll;
+ for(const x of days)for(const s of x.stops)if(s.ll&&sameName(s.place,d.hotel))return s.ll;
+ const g=GEO[d.hotel];if(Array.isArray(g))return g;geocode(d.hotel,CFG.ctry);return null}
+function addHome6(d,days){if(!d.hotel||d.hotel==='-')return;const act=d.stops.filter(s=>!s.off);const last=act[act.length-1];
+ if(!last||last.type==='Hotel'||last.type==='Flight'||sameName(last.place,d.hotel))return;
+ const hLL=hotelLL6(d,days);const lastLL=[...act].reverse().find(s=>s.ll);const fromLL=last.ll||(lastLL&&lastLL.ll);
+ const isMove=last.type==='Transport';let dep=toMin(last.t)+(isMove?0:(DUR6[last.type]||60));
+ let mode='',min=0,fare=0,how='',tip='',planned=null;
+ const pl=d.legs.filter(l=>toMin(l.t)>=toMin(last.t)-5&&(+l.min||0)>=30&&!/^walk/i.test(l.mode)).pop();
+ if(pl||isMove){const l=pl||null;planned=l;dep=l?Math.max(toMin(l.t),toMin(last.t)):dep;
+  const toH=l&&(/hotel/i.test(l.to)||sameName(String(l.to),d.hotel));min=l?(+l.min||0)+(toH?5:15):60;mode=l?l.mode:'As planned';how=l?l.how||l.mode:last.what;fare=0;tip='Uses the '+(l?l.mode:'transport')+' already in your plan'+(toH?'.':', then ~15 min to the hotel.')}
+ else if(fromLL&&hLL){const o=hopEst({ll:fromLL},{ll:hLL},null);const late=dep>=23*60;
+  if(o.walk&&o.walk<=15){mode='Walk';min=o.walk;how='Walk back to the hotel'}
+  else if(o.pt&&!late&&o.pt.min<=o.taxiMin*2.2){mode='Bus / subway';min=o.pt.min;fare=CFG.cc==='kr'?1550:30;how=GO6[d.hotel]||'Public transport'}
+  else{mode='Taxi';min=o.taxiMin;fare=Math.round(o.taxiFare/Math.min(Math.max(N,1),4));how=CFG.cc==='kr'?'Kakao T or a street taxi':'Uber / 55688 or a street taxi';if(late)tip='Late — public transport may have stopped, so taxi.'}}
+ else{mode='Check live route';min=30;how=GO6[d.hotel]||''}
+ const arr=dep+min;
+ d.stops.push({t:fmtT(arr),type:'Hotel',what:'Back to hotel · '+d.hotel,place:d.hotel,city:last.city,krw:0,notes:`Leave ${last.place} about ${fmtT(dep)} · ${mode}${min?' ~'+min+' min':''}${tip?' · '+tip:''}`,hours:'',ll:hLL,home:true,go:how});
+ if(!planned&&!isMove&&mode!=='Check live route')d.legs.push({t:fmtT(dep),fr:last.place,to:d.hotel,mode,how,min,fare,pay:mode==='Taxi'?'Card / app':mode==='Walk'?'-':(CFG.cc==='kr'?'T-money':'EasyCard'),tip:tip||'Estimated — check the live route before you leave.',home:true})}
+const _bd6=buildDays;
+buildDays=function(w){const days=_bd6(w);if(w)days.forEach(d=>addHome6(d,days));return days};
+// the old "back to the hotel" card is now a real stop with its own route
+homeCard=function(){return ''};
+const _homeInfo6=homeInfo;
+homeInfo=function(d){if(!d)return null;const h=d.stops.find(s=>s.home);if(h){const act=d.stops.filter(s=>!s.off&&!s.home&&s.type!=='Flight'&&s.type!=='Transport');const last=act[act.length-1];return last?{last,hLL:h.ll,legs:d.legs.filter(l=>l.home)}:null}return _homeInfo6(d)};
+pushFrom=function(v){if(cur<0)return;const d=D.days[cur],ed=edDay(cur),inp=$('pfT');const from=inp&&inp.value?toMin(inp.value):0;
+ const st=d.stops.find(s=>!s.cid&&!s.home&&s.oi!=null&&toMin(s.t)>=from);let n=0;
+ if(st){ed.sh[st.oi]=(+ed.sh[st.oi]||0)+v;n=d.stops.filter(s=>!s.cid&&!s.home&&toMin(s.t)>=toMin(st.t)).length}
+ ed.add.forEach(a=>{if(toMin(a.t)>=from){a.t=fmtT(Math.max(0,toMin(a.t)+v));n++}});
+ if(!n){flash(`Nothing planned after ${hhmm(from)} to move.`);return}
+ saveED();applyAll();flash(`${n} stop${n>1?'s':''} from ${hhmm(from)} moved ${v>0?'+':''}${v} min. Earlier stops unchanged.`)};
+
+// ---------- bus / line numbers between stops ----------
+function goFor6(d,s){if(!s)return '';if(s.home)return s.go||GO6[d.hotel]||'';if(s.go)return s.go;return GO6[s.place]||''}
+function exactLink6(a,b){if(CFG.cc==='kr'&&a.ll&&b.ll)return ['Exact bus / subway number (KakaoMap)',`https://map.kakao.com/link/by/publictransit/${enc(a.place)},${a.ll[0]},${a.ll[1]}/${enc(b.place)},${b.ll[0]},${b.ll[1]}`];
+ return ['Exact bus / MRT number (Google Maps)',gDir(a.ll?llS(a.ll):a.place+', '+CFG.ctry,b.ll?llS(b.ll):b.place+', '+CFG.ctry,'transit')]}
+const _hopHTML6=hopHTML;
+hopHTML=function(d,a,b){let h=_hopHTML6(d,a,b);const leg=legBetween(d,a,b);
+ const plan=!b.swap&&!b.home&&leg&&!/^(walk|taxi)$/i.test(String(leg.mode).trim())&&leg.how?leg.how:'';const go=goFor6(d,b);const ex=exactLink6(a,b);
+ const line=plan||go?`<div class="hopg"><b>Take:</b> ${markX(plan||go)}${plan&&go&&!plan.includes(go)?`<br><span class="sub">Nearest stop: ${markX(go)}</span>`:''}</div>`:`<div class="hopg"><b>Bus number:</b> <a href="${esc6(ex[1])}" target="_blank" rel="noopener">${esc6(ex[0])}</a></div>`;
+ return h.replace('<div class="hopk">',line+'<div class="hopk">').replace(/(<div class="hopk">)/,`$1<a href="${esc6(ex[1])}" target="_blank" rel="noopener">${esc6(ex[0].replace('Exact ','Exact '))}</a>`)};
+
+// ---------- "when you get there" tips ----------
+function arriveTips6(s){if(!s||s.home)return null;const t=(ARRIVE6[s.place]||[]).filter(Boolean);if(t.length)return t;return ARRIVE_T6[s.type]||null}
+function arriveHTML6(s,open){const t=arriveTips6(s);if(!t)return '';
+ return `<details class="arr6"${open?' open':''}><summary><span class="pl6" aria-hidden="true"></span>When you get there</summary><ul>${t.map(x=>`<li>${esc6(x)}</li>`).join('')}</ul></details>`}
+
+// ---------- swap drop-down ----------
+function swapOpts6(di,s){if(!s||s.home||s.cid)return null;
+ if(MEAL6.includes(s.type)){const mi=MEAL6.indexOf(s.type);const o=mealOpts(di,mi);if(!o||o.length<2)return null;
+  const pi=pickOf(di,mi);return {kind:'meal',mi,sel:pi,opts:o.map((r,k)=>[k,(k?'':'Plan: ')+r.n+(r.p?` · ${MON(r.p*N)} for ${N}`:'')]).concat([[-1,'Skip this meal']])}}
+ const key=altKey6(di,s);const al=key&&ALT6[key];if(!al)return null;const base=D0.days[di].stops[s.oi];
+ return {kind:'place',key,sel:s.off?'off':(+SP6[key]||0),opts:[[0,'Plan: '+base.what]].concat(al.map((a,k)=>[k+1,a[0]+(a[2]?` · ${MON(scale(a[2]))}`:' · free')])).concat([['off','Take this stop out']])}}
+function swapHTML6(di,k){const s=D.days[di].stops[k];const o=swapOpts6(di,s);
+ const go=goFor6(D.days[di],s);
+ return `<div class="swap6" data-k="${k}">${o&&!RO?`<label><span>Change this stop</span><select data-sw="${o.kind}" data-mi="${o.mi??''}" data-key="${esc6(o.key||'')}">${o.opts.map(([v,l])=>`<option value="${v}"${String(v)===String(o.sel)?' selected':''}>${esc6(l)}</option>`).join('')}</select></label>`:''}
+ ${go&&!s.home?`<div class="sub go6"><b>Getting here:</b> ${markX(go)}</div>`:''}${arriveHTML6(s,false)}</div>`}
+function placeSwap6(k){const list=$('list');list.querySelectorAll('.swap6').forEach(x=>x.remove());if(cur<0)return;const b=list.querySelector(`.stop[data-s="${k}"]`);if(!b)return;b.insertAdjacentHTML('afterend',swapHTML6(cur,k))}
+$('list').addEventListener('change',e=>{const sel=e.target.closest('select[data-sw]');if(!sel||cur<0)return;const d=D.days[cur],k=+sel.closest('.swap6').dataset.k,s=d.stops[k];const keep=s.oi;
+ if(sel.dataset.sw==='meal'){const mi=+sel.dataset.mi,v=+sel.value;const key=cur+'-'+mi;if(v===0)delete FP[key];else FP[key]=v;LS.set('foodpick',FP)}
+ else{const key=sel.dataset.key,v=sel.value,ed=edDay(cur),j=ed.off.indexOf(keep);
+  if(v==='off'){if(j<0)ed.off.push(keep)}else{if(j>=0)ed.off.splice(j,1);if(+v)SP6[key]=+v;else delete SP6[key]}LS.set('placepick',SP6);saveED()}
+ applyAll();const nk=D.days[cur].stops.findIndex(x=>x.oi===keep&&!x.cid);if(nk>=0)pick(nk);flash('Stop changed — map, route and costs updated.')});
+$('list').addEventListener('click',e=>{if(e.target.closest('.swap6'))e.stopPropagation()},true);
+
+// ---------- move days (with undo / back to original) ----------
+const ORDHIST6=()=>LS.get('orderhist',[]);
+function setOrder6(newOrd,push){const old=ORD6.slice();if(old.join()===newOrd.join())return;
+ const mapPos=p=>newOrd.indexOf(old[p]);
+ const ed=JSON.parse(localStorage.getItem(TRIP.key+'edits')||'{}')||{},ned={};Object.keys(ed).forEach(p=>{const np=mapPos(+p);if(np>=0)ned[np]=ed[p]});
+ const fp=LS.get('foodpick',{}),nfp={};Object.keys(fp).forEach(k=>{const [p,m]=k.split('-');nfp[mapPos(+p)+'-'+m]=fp[k]});
+ const od=LS.get('orders',{}),nod={};Object.keys(od).forEach(k=>{const a=k.split('-');a[0]=mapPos(+a[0]);nod[a.join('-')]=od[k]});
+ try{localStorage.setItem(TRIP.key+'edits',JSON.stringify(ned))}catch(e){}LS.set('foodpick',nfp);LS.set('orders',nod);
+ if(push){const h=ORDHIST6();h.push(old);while(h.length>30)h.shift();LS.set('orderhist',h)}
+ LS.set('order',newOrd);return true}
+function moveDay6(from,to){if(from===to)return;const o=ORD6.slice();const [x]=o.splice(from,1);o.splice(to,0,x);if(setOrder6(o,true)){sessionStorage.setItem(TRIP.key+'flash6',`Moved: Day ${from+1} is now Day ${to+1}. Tap Undo to change it back.`);location.hash='day-'+(to+1);location.reload()}}
+function undo6(){const h=ORDHIST6();if(!h.length)return;const prev=h.pop();LS.set('orderhist',h);setOrder6(prev,false);sessionStorage.setItem(TRIP.key+'flash6','Undone — back to your previous day order.');location.reload()}
+function reset6(){const id=ORD6.map((_,i)=>i);if(setOrder6(id,true)){sessionStorage.setItem(TRIP.key+'flash6','Back to the original day order. Undo brings your changes back.');location.hash='route';location.reload()}}
+function warn6(){const w=[];D.days.forEach((d,p)=>{if(d.od===p)return;const o=DATES6[p];
+  if(D0.days[p].stops.some(s=>s.type==='Flight'))w.push(`Day ${p+1} (${fmtDate(o.date)}) has a flight that is booked for ${fmtDate(DATES6[d.od].date)} — change the ticket or move the day back.`);
+  if((o.city||'')!==(DATES6[d.od].city||'')&&o.city&&DATES6[d.od].city)w.push(`Day ${p+1} is now a ${DATES6[d.od].city} day, but on ${fmtDate(o.date)} your booked hotel is in ${o.city}.`);
+  D0.days[p].stops.forEach(s=>{const c=CLOSED6[s.place];if(c!=null&&new Date(o.date+'T12:00:00').getDay()===c)w.push(`${s.place.replace(/ (Seoul|Taipei)$/,'')} is closed on ${o.dow}s — Day ${p+1} lands on a ${o.dow}.`)})});return w}
+function ordUI6(){if(RO)return '';const moved=ORD6.some((o,i)=>o!==i),h=ORDHIST6().length,w=warn6();
+ const opts=sel=>D.days.map((x,j)=>`<option value="${j}"${j===sel?' selected':''}>Day ${j+1} · ${esc6(fmtDate(x.date))}</option>`).join('');
+ return `<details class="ord6 card"${moved?' open':''}><summary><b>Change the order of days</b>${moved?' <span class="pill">changed</span>':''}</summary>
+ <p class="sub" style="margin:6px 0">Move a whole day to another date — everything on it moves together and the dates stay in place. Your time changes, swaps and meal picks move with the day.</p>
+ <div class="ordbar">${h?'<button type="button" class="bt alt sm" data-o6="undo">↶ Undo last move</button>':''}${moved?'<button type="button" class="bt alt sm" data-o6="reset">Back to original order</button>':''}</div>
+ ${w.length?`<ul class="ordw">${w.map(x=>`<li>${esc6(x)}</li>`).join('')}</ul>`:''}
+ <ol class="ordl">${D.days.map((x,i)=>`<li><span class="dot" style="background:${(typeof CITY!=='undefined'&&CITY[dayCity(x)])||'#7b8aa3'}"></span><span class="ordt"><b>Day ${i+1}</b> ${esc6(x.dow)} ${esc6(fmtDate(x.date))} · ${esc6(dayCity(x))}${x.od!==i?` <span class="pill">was Day ${x.od+1}</span>`:''}<small>${esc6(x.plan)}</small></span>
+  <span class="ordc"><button type="button" class="bt alt sm" data-o6="up" data-i="${i}" ${i?'':'disabled'} aria-label="Move day ${i+1} earlier">▲</button><button type="button" class="bt alt sm" data-o6="dn" data-i="${i}" ${i<D.days.length-1?'':'disabled'} aria-label="Move day ${i+1} later">▼</button>
+  <label class="sub">Move to <select data-o6="to" data-i="${i}">${opts(i)}</select></label></span></li>`).join('')}</ol></details>`}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-o6]');if(!b)return;const a=b.dataset.o6,i=+b.dataset.i;
+ if(a==='undo')undo6();if(a==='reset')reset6();if(a==='up')moveDay6(i,i-1);if(a==='dn')moveDay6(i,i+1)});
+document.addEventListener('change',e=>{const s=e.target.closest('select[data-o6="to"]');if(s)moveDay6(+s.dataset.i,+s.value)});
+$('days').insertAdjacentHTML('afterend','<div id="ord6"></div>');
+
+// ---------- day tools: quick move for the open day ----------
+const _dayTools6=dayTools;
+dayTools=function(i){const h=_dayTools6(i);if(RO||!h)return h;const opts=D.days.map((x,j)=>`<option value="${j}"${j===i?' selected':''}>Day ${j+1} · ${esc6(fmtDate(x.date))}</option>`).join('');
+ return h.replace('<div class="tools">',`<div class="tools"><div class="trow"><b>Move this whole day</b> to <select data-o6="to" data-i="${i}" style="min-height:36px">${opts}</select>${ORDHIST6().length?'<button type="button" class="bt alt sm" data-o6="undo">↶ Undo</button>':''}</div>`)};
+
+// ---------- show / pick / detail ----------
+const _show6=show;
+show=function(i,s){_show6(i,s);$('ord6').innerHTML=ordUI6();if(cur<0)return;const d=D.days[cur];
+ $('list').querySelectorAll('.stop[data-s]').forEach(b=>{const st=d.stops[+b.dataset.s];if(!st)return;const span=b.querySelector(':scope > div > span');
+  if(st.swap||st.pick&&!st.manual){const im=b.querySelector('img');if(im)im.replaceWith(document.createElement('i'))}
+  if(st.home){b.classList.add('home6');if(span)span.innerHTML=`Back to hotel · ${esc6(st.notes)}`}
+  const o=swapOpts6(cur,st);if(o&&span&&!RO)span.insertAdjacentHTML('beforeend',` · <em class="sw6">⇄ ${o.opts.length-2} other option${o.opts.length>3?'s':''}</em>`);
+  const c=CLOSED6[st.place];if(c!=null&&new Date(d.date+'T12:00:00').getDay()===c&&span)span.insertAdjacentHTML('beforeend',`<small class="hwarn">Closed on ${esc6(d.dow)}s — swap or move this day</small>`)});
+ placeSwap6(sel)};
+const _pick6=pick;
+pick=function(k){_pick6(k);placeSwap6(k)};
+const _rd6=renderDetail;
+renderDetail=function(){_rd6();if(cur<0)return;const el=$('detail'),d=D.days[cur],s=d.stops[sel];if(!s)return;
+ if(s.home){el.querySelector('.adj')?.remove();el.querySelector('.fixloc')?.remove()}
+ if((s.swap||s.pick&&!s.manual)&&el.querySelector('.photo img')){el.querySelector('.photo').innerHTML=scene(TYPE[s.type]||'Sight',(typeof CITY!=='undefined'&&CITY[dayCity(d)])||'#0a7ea8')+`<div>${esc6(s.place)}</div>`;el.querySelector('.credit')?.remove()}
+ const o=swapOpts6(cur,s),go=goFor6(d,s);const facts=el.querySelector('.facts');
+ if(facts){facts.insertAdjacentHTML('afterend',`${o&&!RO?`<div class="swap6 dsw"><label><span>Change this stop</span><select data-swd="${o.kind}" data-mi="${o.mi??''}" data-key="${esc6(o.key||'')}">${o.opts.map(([v,l])=>`<option value="${v}"${String(v)===String(o.sel)?' selected':''}>${esc6(l)}</option>`).join('')}</select></label></div>`:''}${go?`<div class="go6 sub"><b>${s.home?'Way back':'Getting here'}:</b> ${markX(go)}</div>`:''}${arriveHTML6(s,false)}`)}};
+$('detail').addEventListener('change',e=>{const se=e.target.closest('select[data-swd]');if(!se||cur<0)return;const d=D.days[cur],s=d.stops[sel],keep=s.oi;
+ if(se.dataset.swd==='meal'){const mi=+se.dataset.mi,v=+se.value,key=cur+'-'+mi;if(v===0)delete FP[key];else FP[key]=v;LS.set('foodpick',FP)}
+ else{const key=se.dataset.key,v=se.value,ed=edDay(cur),j=ed.off.indexOf(keep);if(v==='off'){if(j<0)ed.off.push(keep)}else{if(j>=0)ed.off.splice(j,1);if(+v)SP6[key]=+v;else delete SP6[key]}LS.set('placepick',SP6);saveED()}
+ applyAll();const nk=D.days[cur].stops.findIndex(x=>x.oi===keep&&!x.cid);if(nk>=0)pick(nk);flash('Stop changed — map, route and costs updated.')});
+
+// ---------- Book early tab ----------
+const TODAY6=(()=>{const t=new Date();t.setHours(0,0,0,0);return t})();
+const dOf6=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmtD6=dt=>dt.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+function renderBook6(){const el=$('bookWrap');if(!el)return;
+ const rows=BOOK6.map(b=>{let day=null,date=null,open=null;if(b.od>=0){day=POS(b.od);date=dOf6(D.days[day].date)}
+  let byD=null;if(b.by&&date){byD=new Date(date);byD.setDate(byD.getDate()-b.lead)}
+  if(b.abs)open=dOf6(b.abs);else if(date&&b.lead>0&&!b.by){open=new Date(date);open.setDate(open.getDate()-b.lead)}
+  const days=open?Math.round((open-TODAY6)/864e5):0;const past=date&&date<TODAY6;
+  let st,cls;if(b.pri==='info'){st='No booking needed';cls='ok'}else if(past){st='Done / past';cls='ok'}else if(!open||days<=0){st='Book now';cls='bad'}else if(days<=14){st=`Opens in ${days} day${days>1?'s':''}`;cls='warn'}else{st=b.pri==='later'?`Buy from ${fmtD6(open)}`:`Opens ${b.approx?'≈ ':''}${fmtD6(open)}`;cls='mid'}
+  if(byD&&cls==='bad')st='Book now · by '+byD.toLocaleDateString('en-GB',{day:'numeric',month:'short'});return {b,day,date,open,days,st,cls,sort:(cls==='bad'?0:cls==='warn'?1:cls==='mid'?2:3)*1e6+(open?open-TODAY6:0)/864e5}}).sort((x,y)=>x.sort-y.sort);
+ const now=rows.filter(r=>r.cls==='bad').length;
+ el.innerHTML=`<div class="tiles">${[['Book now',now,'tickets open today'],['Opening soon',rows.filter(r=>r.cls==='warn').length,'within 2 weeks'],['Later',rows.filter(r=>r.cls==='mid').length,'set a reminder'],['No booking',rows.filter(r=>r.cls==='ok').length,'buy on the day']].map(([a,b,c])=>`<div class="tile"><small>${a}</small><b>${b}</b><span>${c}</span></div>`).join('')}</div>
+ <div class="bk6">${rows.map(r=>`<div class="bkr ${r.cls}"><div class="bks"><span>${esc6(r.st)}</span>${r.open&&r.cls!=='ok'?`<small>${r.days>0?'sales open':'opened'} ${r.b.approx?'about ':''}${esc6(fmtD6(r.open))}${r.b.at?' · '+esc6(r.b.at):''}</small>`:''}</div>
+  <div class="bkm"><h4>${esc6(r.b.t)}</h4><p class="sub">${r.day!=null?`For <a href="#day-${r.day+1}">Day ${r.day+1} · ${esc6(fmtD6(r.date))}</a>${r.day!==r.b.od?' (moved)':''} · `:''}${esc6(r.b.why)}</p></div>
+  <a class="bt sm" href="${esc6(r.b.url)}" target="_blank" rel="noopener">Book / check</a></div>`).join('')}</div>
+ <p class="sub">Dates follow your day order — if you move a day, its ticket dates move too. Booking windows checked 5 Dec 2026; sites can change them.</p>`}
+
+// ---------- Announcements tab ----------
+let MYANN6=LS.get('ann',[]);
+function renderAnn6(){const el=$('annWrap');if(!el)return;
+ const lv={warn:['Heads-up','bad'],info:['Info','mid'],ok:['Good news','ok']};
+ const items=ANN6.map(a=>({...a,day:a.od>=0?POS(a.od):-1})).sort((a,b)=>(a.lv==='warn'?0:1)-(b.lv==='warn'?0:1)||b.d.localeCompare(a.d));
+ const places=[...new Set(D0.days.flatMap(d=>d.stops.filter(s=>['Sight','Night','Cafe'].includes(s.type)).map(s=>s.place)))];
+ el.innerHTML=`<div class="ann6">${items.map(a=>`<div class="annr ${lv[a.lv][1]}"><span class="tag">${lv[a.lv][0]}</span><div><h4>${esc6(a.t)}</h4><p>${esc6(a.b)}</p><p class="sub">${a.day>=0?`Affects <a href="#day-${a.day+1}">Day ${a.day+1} · ${esc6(fmtDate(D.days[a.day].date))}</a> · `:'Whole trip · '}Source: <a href="${esc6(a.src)}" target="_blank" rel="noopener">${esc6(a.src.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])}</a> · ${esc6(dOf6(a.d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}))}</p></div></div>`).join('')}
+ ${MYANN6.map((a,i)=>`<div class="annr mine"><span class="tag">Your note</span><div><h4>${esc6(a.t)}</h4><p class="sub">Added ${esc6(fmtDate(a.d))}${a.day>=0?` · Day ${a.day+1}`:''}</p></div>${RO?'':`<button type="button" class="bt alt sm" data-annx="${i}">Remove</button>`}</div>`).join('')}</div>
+ ${RO?'':`<form class="ctl card" id="annF" style="margin-top:14px"><label style="flex:1 1 18em">Add your own note (e.g. a closure you heard about)<input type="text" id="annT" required></label><label>Day<select id="annD"><option value="-1">Whole trip</option>${D.days.map((d,i)=>`<option value="${i}">Day ${i+1} · ${esc6(fmtDate(d.date))}</option>`).join('')}</select></label><button class="bt sm" type="submit">Add</button></form>`}
+ <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Check the latest news</h3><p class="sub">This page can't fetch news by itself. Last checked: 5 Dec 2026. Tap a place to search the news for closures or maintenance, or open the official notice pages.</p>
+ <div class="btns">${NEWS6.map(([l,u])=>`<a class="alt" href="${esc6(u)}" target="_blank" rel="noopener">${esc6(l)}</a>`).join('')}</div>
+ <details style="margin-top:10px"><summary>＋ News search for every place on your route (${places.length})</summary><div class="newsl">${places.map(p=>`<a href="https://news.google.com/search?q=${enc('"'+p.replace(/ (Jeju|Busan|Seoul|Taipei|Chiayi)$/,'')+'" closed OR maintenance OR suspended')}" target="_blank" rel="noopener">${esc6(p)}</a>`).join('')}</div></details></div>`}
+document.addEventListener('submit',e=>{if(e.target.id!=='annF')return;e.preventDefault();const t=$('annT').value.trim();if(!t)return;MYANN6.unshift({t,day:+$('annD').value,d:new Date().toISOString().slice(0,10)});LS.set('ann',MYANN6);renderAnn6()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-annx]');if(!b)return;MYANN6.splice(+b.dataset.annx,1);LS.set('ann',MYANN6);renderAnn6()});
+
+// ---------- Airbnb options on the Hotels tab ----------
+const _renderHotels6=renderHotels;
+renderHotels=function(){_renderHotels6();$('htWrap').querySelectorAll('.hcity').forEach((el,ci)=>{const a=AIR6[ci];if(!a)return;
+ const u=(rt,area)=>`https://www.airbnb.com/s/${enc(area?area+', '+a.q:a.q)}/homes?checkin=${a.in}&checkout=${a.out}&adults=${N}${rt?'&room_types%5B%5D='+enc(rt):''}`;
+ el.insertAdjacentHTML('beforeend',`<details class="air6 card"><summary><b>Airbnb options</b> <span class="sub">· ${esc6(fmtDate(a.in))} – ${esc6(fmtDate(a.out))} · ${N} guest${N>1?'s':''}</span></summary>
+ <div class="btns" style="margin:8px 0"><a href="${esc6(u('Entire home/apt'))}" target="_blank" rel="noopener">Whole apartments</a><a class="alt" href="${esc6(u('Private room'))}" target="_blank" rel="noopener">Private rooms (cheaper)</a></div>
+ <ul class="airl">${a.areas.map(([n,w])=>`<li><a href="${esc6(u('',n.split(' / ')[0]))}" target="_blank" rel="noopener"><b>${esc6(n)}</b></a> — ${esc6(w)}</li>`).join('')}</ul>
+ <p class="sub" style="margin:4px 0 0">Prices change daily — the links open live prices for your dates and group. ${esc6(AIRNOTE6)} Booked one? Enter it under “Staying somewhere else?” below and the route, maps and way back each night use it.</p></details>`)})};
+renderHotels();
+const _openTab6=openTab;openTab=function(t){_openTab6(t);if(t==='book')renderBook6();if(t==='news')renderAnn6()};
+renderBook6();renderAnn6();
+try{const f=sessionStorage.getItem(TRIP.key+'flash6');if(f){sessionStorage.removeItem(TRIP.key+'flash6');setTimeout(()=>flash(f),400)}}catch(e){}
+
+// ---------- stickers / icons on every stop ----------
+const ICK6=[[/night market|야시장|夜市/i,'🏮'],[/fish market|jagalchi|noryangjin|seafood|hoe\b|clam|eel|galchi|oyster/i,'🦀'],[/bbq|black pork|samgyeop|galbi|beef|bulgogi|grill|boar|pork belly|chicken wing/i,'🍖'],[/fried chicken|chimaek|hot-star|chicken/i,'🍗'],[/noodle|guksu|kalguksu|milmyeon|naengmyeon|ramen|beef noodle|dakhanmari/i,'🍜'],[/soup|haejang|gukbap|samgyetang|bokguk|jjigae|stew/i,'🥣'],[/dumpling|xiao long bao|din tai fung|kyoja/i,'🥟'],[/toast|bakery|bread|bun|hotteok|danbing|pineapple cake/i,'🥐'],[/taro|tea set|teahouse|green tea|soy milk/i,'🍵'],[/cafe|coffee/i,'☕'],[/market|shopping|olive young|daiso|dept|department|mall|souvenir|pop-up/i,'🛍️'],[/temple|grotto|shrine|bongeunsa|yonggungsa|bulguksa/i,'⛩️'],[/palace|hanok|wolji|tomb|memorial hall|museum|folk/i,'🏯'],[/waterfall/i,'💦'],[/beach|coast|sea|cliff|rock|skywalk|lighthouse|pier|lake|island|river|cruise|stream/i,'🌊'],[/hallasan|mountain|peak|ilchulbong|oreum|trail|hike|forest|tree|alishan/i,'⛰️'],[/garden|park|camellia|flower|grassland|farm|sheep/i,'🌸'],[/lantern/i,'🏮'],[/cat village/i,'🐱'],[/tower|observatory|seoul sky|101|n seoul/i,'🗼'],[/hot spring/i,'♨️'],[/cable car|capsule|log cart|gondola/i,'🚡'],[/busking|walking street|night view|lights|ddp/i,'✨'],[/library|book/i,'📚'],[/street|village|alley|old street|-gil|dong\b/i,'🏘️']];
+const TYK6={Hotel:'🏨',Flight:'✈️',Breakfast:'🍳',Lunch:'🍱',Dinner:'🍽️',Cafe:'☕',Night:'🌙',Sight:'📍'};
+function icon6(s){if(!s)return '📍';if(s.home)return '🛏️';if(s.type==='Flight')return '✈️';if(s.type==='Hotel')return '🏨';
+ if(s.type==='Transport'){const w=s.what||'';return /KTX|HSR|ITX|train|AREX|TRA|Pingxi|MRT/i.test(w)?'🚄':/bus|shuttle|7329|7322|849|1062/i.test(w)?'🚌':/car|drive|tour/i.test(w)?'🚐':/ferry|boat/i.test(w)?'⛴️':'🧳'}
+ const txt=(s.what||'')+' '+(s.place||'');for(const [re,ic] of ICK6)if(re.test(txt))return ic;return TYK6[s.type]||'📍'}
+const _show6i=show;
+show=function(i,s){_show6i(i,s);
+ if(cur<0){$('list').querySelectorAll('.stop[data-d] b').forEach(b=>{if(!b.querySelector('.stk6'))b.insertAdjacentHTML('afterbegin','<span class="stk6" aria-hidden="true">📅</span>')});return}
+ const d=D.days[cur];$('list').querySelectorAll('.stop[data-s]').forEach(b=>{const st=d.stops[+b.dataset.s];const t=b.querySelector(':scope > div > b');if(t&&st&&!t.querySelector('.stk6'))t.insertAdjacentHTML('afterbegin',`<span class="stk6 t-${esc6((st.type||'').toLowerCase())}${st.home?' t-home':''}" aria-hidden="true">${icon6(st)}</span>`)});
+ $('list').querySelectorAll('.hopt').forEach(o=>{const b=o.querySelector('b');if(!b||b.dataset.ic)return;b.dataset.ic=1;const t=b.textContent;b.insertAdjacentText('afterbegin',/^taxi/i.test(t)?'🚕 ':/^walk/i.test(t)?'🚶 ':/KTX|HSR|ITX|train|AREX|TRA|MRT/i.test(t)?'🚄 ':'🚌 ')})};
+const _rd6i=renderDetail;
+renderDetail=function(){_rd6i();if(cur<0)return;const s=D.days[cur].stops[sel],h=$('detail').querySelector('h3');if(h&&s&&!h.querySelector('.stk6'))h.insertAdjacentHTML('afterbegin',`<span class="stk6" aria-hidden="true">${icon6(s)}</span>`)};
+const _tmIconHtml6=tmIconHtml;
+tmIconHtml=function(o){return _tmIconHtml6(o)+`<span class="stk6 sm" aria-hidden="true">${o.kind==='hotel'?'🏨':icon6(o.s||{type:o.type,what:o.what,place:o.place})}</span>`};
+window.V6={D:()=>D,ord:()=>ORD6.join(','),warn:()=>warn6(),hist:()=>ORDHIST6().length,opts:(i,k)=>!!swapOpts6(i,D.days[i].stops[k]),cur:()=>cur,sel:()=>sel,tab:()=>curTab};
 
 applyAll();
 const h=location.hash.match(/^#day-(\d+)$/);
