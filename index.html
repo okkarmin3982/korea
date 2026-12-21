@@ -2398,7 +2398,7 @@ apply();
 </script>
 <style id="stopMap">
 .gmap6{display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--blue)!important;font:600 12px/1.6 "Noto Sans",sans-serif!important;cursor:pointer;text-decoration:none;width:max-content}
-.gmap6:hover{background:var(--panel)}.arr6{display:block;margin:6px 0 2px;font-size:12.5px;font-weight:600;color:light-dark(#8a4b00,#ffc46b)}#arrTip6{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:1001;max-width:min(92vw,460px);padding:12px 16px;border-radius:12px;background:light-dark(#1d2b3a,#f3f6fb);color:light-dark(#fff,#0d1724);font-size:14px;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.25s}#arrTip6.on{opacity:1;transform:translate(-50%,0)}.nmap6{margin-left:6px;color:light-dark(#0a7d3b,#3ddc84)!important}.kmap6{margin-left:6px;color:light-dark(#6b5200,#ffd84d)!important}.gmap6:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.gmap6:hover{background:var(--panel)}.arr6{display:block;margin:6px 0 2px;font-size:12.5px;font-weight:600;color:light-dark(#8a4b00,#ffc46b)}#arrTip6{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:1001;max-width:min(92vw,460px);padding:12px 16px;border-radius:12px;background:light-dark(#1d2b3a,#f3f6fb);color:light-dark(#fff,#0d1724);font-size:14px;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.25s}#arrTip6.on{opacity:1;transform:translate(-50%,0)}.gpl6{margin-left:6px;color:light-dark(#b3261e,#ff8a80)!important}.nmap6{margin-left:6px;color:light-dark(#0a7d3b,#3ddc84)!important}.kmap6{margin-left:6px;color:light-dark(#6b5200,#ffd84d)!important}.gmap6:focus-visible{outline:3px solid var(--red);outline-offset:1px}
 </style>
 <script>
 (()=>{const list=document.getElementById('list');if(!list)return;
@@ -2427,6 +2427,7 @@ function add(){if(curDay()<0)return;list.querySelectorAll('.stop[data-s]').forEa
  const kk=document.createElement('span');kk.className='gmap6 kmap6';kk.setAttribute('role','link');kk.tabIndex=0;
  if(rt){kk.dataset.u=rt.kakao;kk.dataset.app=rt.kakaoApp;kk.title='Route in KakaoMap: '+rt.from+' → '+p}else{kk.dataset.u='https://map.kakao.com/link/search/'+encodeURIComponent(p);kk.title='Open '+p+' in KakaoMap'}
  kk.textContent=rt?'🟡 Kakao route':'🟡 KakaoMap';box.appendChild(kk);if(rt){a.textContent='📍 Google route';n.textContent='🟢 Naver route';[a,n,kk].forEach(x=>x.classList.add('rt6'));
+  const gp=document.createElement('span');gp.className='gmap6 gpl6';gp.setAttribute('role','link');gp.tabIndex=0;gp.dataset.u=url(p);gp.title='Open '+p+' in Google Maps (place, photos, reviews)';gp.textContent='📌 Google place';a.after(gp);
   if(rt.when){if(rt.googleT&&!MOB6)a.dataset.u=rt.googleT;[a,n,kk].forEach(x=>{x.dataset.arr=rt.when.t;x.dataset.day=rt.when.day;x.title+=' · arrive by '+rt.when.t+', '+rt.when.day})}}})}
 const MOB6=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 // after opening a route, remind which time to set in the map app
@@ -2702,6 +2703,7 @@ document.addEventListener('DOMContentLoaded',()=>setTimeout(addBtn,0));addEventL
  .gmap6::before{content:'\1F4CD  Google';font-size:13px}
  .gmap6.nmap6::before{content:'\1F7E2  Naver'}
  .gmap6.kmap6::before{content:'\1F7E1  Kakao'}
+ .gmap6.gpl6::before{content:'\1F4CC  Place'}
  .gmap6.rt6::after{content:' \2192';font-size:13px;margin-left:3px}
  /* stop card: number + time on the left, words get the full width */
  .stop{padding-top:10px!important;padding-bottom:10px!important;grid-template-columns:42px minmax(0,1fr) 60px!important;grid-template-rows:auto auto 1fr;column-gap:10px!important}
