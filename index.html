@@ -1231,24 +1231,56 @@ const parseLL=t=>{const m=String(t||'').match(/(-?\d{1,2}\.\d{3,})\s*,\s*(-?\d{1
 // ---------- v11: find map pins for stops you add yourself ----------
 // Tries the full name, then each Korean part, then the English part with the city,
 // and only accepts a match near the day's other stops.
+// Also keeps each place's real name (English + Korean, from OpenStreetMap) so your stop shows it.
+const GNK=TRIP.base+'gname';
+let GN=(()=>{try{return JSON.parse(localStorage.getItem(GNK)||'{}')||{}}catch(e){return {}}})();
+const saveGN=()=>{try{localStorage.setItem(GNK,JSON.stringify(GN))}catch(e){}};
+const HANG=/[\uAC00-\uD7A3]/;
+function biName(nd,fb){nd=nd||{};const base=String(nd.name||fb||'').trim(),en=String(nd['name:en']||'').trim(),ko=String(nd['name:ko']||(HANG.test(base)?base:'')).trim();
+ const parts=[];[en||(!HANG.test(base)?base:''),ko||(!en?base:'')].forEach(p=>{if(p&&!parts.some(x=>x.toLowerCase()===p.toLowerCase()))parts.push(p)});return parts.join(' ')}
+// show the real name only when it adds something to what you typed
+function realName(typed){let r=GN[typed]||'';const tl=typed.toLowerCase().replace(/\s+/g,'');
+ if(r&&r.split(/\s+(?=[\uAC00-\uD7A3])/).every(p=>tl.includes(p.toLowerCase().replace(/\s+/g,''))))r='';
+ let out=r||typed;if(HANG.test(out)&&!/[A-Za-z]/.test(out))out=romanKo(out)+' '+out;return out}
+// Korean -> English letters (Revised Romanization, simplified) with common place words translated
+const KO_WORDS=[['해수욕장','Beach'],['해변','Beach'],['공원','Park'],['호텔','Hotel'],['게스트하우스','Guesthouse'],['시장','Market'],['카페','Cafe'],['폭포','Falls'],['박물관','Museum'],['미술관','Art Museum'],['기념관','Memorial Hall'],['식당','Restaurant'],['민속촌','Folk Village'],['스카이워크','Skywalk'],['전망대','Observatory'],['타워','Tower'],['궁궐','Palace'],['역','Station'],['공항','Airport'],['다리','Bridge'],['마을','Village'],['거리','Street'],['점','Branch'],['본점','Main Branch'],['사찰','Temple'],['숲','Forest'],['해장국','Haejangguk'],['국수','Guksu'],['포차','Pocha']];
+function romanKo(s){const I=['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'],
+ V=['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'],
+ F=['','k','k','k','n','n','n','t','l','k','m','l','l','l','p','l','m','p','p','t','t','ng','t','t','k','t','p','t'],
+ L=['','g','kk','k','n','n','n','d','r','k','m','r','r','r','p','r','m','b','p','s','ss','ng','j','ch','k','t','p','h'];
+ const syl=w=>{const cs=[...w].map(ch=>{const c=ch.charCodeAt(0)-0xAC00;return c>=0&&c<11172?[Math.floor(c/588),Math.floor(c%588/28),c%28]:ch});let o='';
+  cs.forEach((x,i)=>{if(!Array.isArray(x)){o+=x;return}const nx=cs[i+1];let ini=I[x[0]];
+   const prev=cs[i-1];if(Array.isArray(prev)&&prev[2]&&x[0]===11&&prev[2]!==21)ini=L[prev[2]];else if(Array.isArray(prev)&&prev[2]===8&&x[0]===5)ini='l';
+   let fin=F[x[2]];if(Array.isArray(nx)&&x[2]&&nx[0]===11&&x[2]!==21)fin='';o+=ini+V[x[1]]+fin});return o};
+ return s.split(/(\s+)/).map(w=>{if(!HANG.test(w))return w;let tail='';for(const [k,e] of KO_WORDS.slice().sort((a,b)=>b[0].length-a[0].length)){if(w.length>k.length&&w.endsWith(k)){tail=' '+e;w=w.slice(0,-k.length);break}if(w===k&&k.length>1)return e}
+  const r=syl(w);return (r.charAt(0).toUpperCase()+r.slice(1))+tail}).join('')}
+async function nmLookup(osm){try{const r=await fetch(`https://nominatim.openstreetmap.org/lookup?format=json&namedetails=1&osm_ids=${osm}`,{headers:{'Accept-Language':'en'}});const j=await r.json();return j&&j[0]?j[0].namedetails:null}catch(e){return null}}
 const GA=new Set(),gaQ=[];let gaRun=false;
-function geoAdd(name,city,near){if(!name||Array.isArray(GEO[name])||GA.has(name))return;GA.add(name);gaQ.push([name,city,near]);if(!gaRun)gaNext()}
+function geoAdd(name,city,near){if(!name||(Array.isArray(GEO[name])&&GN[name]!==undefined)||GA.has(name))return;GA.add(name);gaQ.push([name,city,near]);if(!gaRun)gaNext()}
 async function gaNext(){const it=gaQ.shift();if(!it){gaRun=false;return}gaRun=true;const [name,city,near]=it;
+ const pin=Array.isArray(GEO[name])?GEO[name]:null; // already pinned: only accept a name match within 1.5 km of the pin
+ const ok=ll=>!pin||hav(pin,ll)<=1.5;
  const ko=(name.match(/[\uAC00-\uD7A3][\uAC00-\uD7A30-9 ]*/g)||[]).map(x=>x.trim()).filter(x=>x.length>1);
  const en=name.replace(/[\uAC00-\uD7A3]+/g,' ').replace(/\s+/g,' ').trim();
  const qs=[...new Set([name,...ko,en&&city&&!en.toLowerCase().includes(city.toLowerCase())?en+' '+city:'',en].filter(q=>q&&q.length>1))];
- const vb=near?`&viewbox=${near[1]-0.6},${near[0]+0.6},${near[1]+0.6},${near[0]-0.6}&bounded=1`:'';
- let hit=null;
- for(const q of qs){try{const r=await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=${CFG.cc}${vb}&q=${enc(q)}`,{headers:{'Accept-Language':'en'}});const j=await r.json();if(j&&j[0]){hit=[+(+j[0].lat).toFixed(5),+(+j[0].lon).toFixed(5)];break}}catch(e){GA.delete(name);gaQ.length=0;gaRun=false;return}
+ const c=pin||near,vb=c?`&viewbox=${c[1]-0.6},${c[0]+0.6},${c[1]+0.6},${c[0]-0.6}&bounded=1`:'';
+ let hit=null,real='';
+ for(const q of qs){try{const r=await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=3&namedetails=1&countrycodes=${CFG.cc}${vb}&q=${enc(q)}`,{headers:{'Accept-Language':'en'}});const j=await r.json();
+   const m=(j||[]).map(x=>({ll:[+(+x.lat).toFixed(5),+(+x.lon).toFixed(5)],nd:x.namedetails,fb:(x.display_name||'').split(',')[0]})).find(x=>ok(x.ll));
+   if(m){hit=m.ll;real=biName(m.nd,m.fb);break}}catch(e){GA.delete(name);gaQ.length=0;gaRun=false;return}
   await new Promise(r=>setTimeout(r,1100))}
- if(!hit)for(const q of qs){try{const rs=await photonFind(q,near,3);if(rs[0]){hit=rs[0].ll;break}}catch(e){break}await new Promise(r=>setTimeout(r,400))}
- if(hit&&!Array.isArray(GEO[name])){GEO[name]=hit;saveGEO();applyAll()}
+ if(!hit)for(const q of qs){try{const rs=(await photonFind(q,c,3)).filter(x=>ok(x.ll));if(rs[0]){hit=rs[0].ll;real=rs[0].name;
+    if(rs[0].osm){await new Promise(r=>setTimeout(r,1100));const nd=await nmLookup(rs[0].osm);if(nd)real=biName(nd,real)}break}}catch(e){break}await new Promise(r=>setTimeout(r,400))}
+ let ch=false;
+ if(hit&&!Array.isArray(GEO[name])){GEO[name]=hit;saveGEO();ch=true}
+ if(GN[name]===undefined||(real&&GN[name]!==real)){GN[name]=real||'';saveGN();ch=true}
+ if(ch)applyAll();
  setTimeout(gaNext,1100)}
 const dayNear=d0=>{const p=d0.stops.filter(s=>s.ll);return p.length?[p.reduce((a,s)=>a+s.ll[0],0)/p.length,p.reduce((a,s)=>a+s.ll[1],0)/p.length]:null};
 // Photon (OpenStreetMap search that allows search-as-you-type); results biased to, and kept within 70 km of, the day's stops
 async function photonFind(q,near,limit){const r=await fetch(`https://photon.komoot.io/api/?q=${enc(q)}&limit=${(limit||5)+4}`+(near?`&lat=${near[0]}&lon=${near[1]}&location_bias_scale=0.4`:''));const j=await r.json();
  return (j.features||[]).map(f=>{const p=f.properties||{},c=f.geometry.coordinates,ll=[+(+c[1]).toFixed(5),+(+c[0]).toFixed(5)];
-  return {name:p.name||q,sub:[p.street,p.district||p.locality,p.city||p.county].filter(Boolean).join(', '),ll,km:near?hav(near,ll):0}})
+  return {name:p.name||q,osm:p.osm_type&&p.osm_id?String(p.osm_type).charAt(0).toUpperCase()+p.osm_id:'',sub:[p.street,p.district||p.locality,p.city||p.county].filter(Boolean).join(', '),ll,km:near?hav(near,ll):0}})
   .filter(x=>x.ll[0]>32.5&&x.ll[0]<39&&x.ll[1]>124&&x.ll[1]<132&&(!near||x.km<=70)).slice(0,limit||5)}
 
 // ---------- v11: "Add your own stop" suggests matching places while you type ----------
@@ -1281,7 +1313,7 @@ buildDays=function(withPicks){
    if(off.includes(k)){s.off=true;d.cost-=s.krw;if(gap&&k+1<T0.length&&!isFixed(s))pull+=Math.max(0,T0[k+1]-t0)}});
   d.legs.forEach(l=>{const lt=toMin(l.t);let c=0;marks.forEach(([t,v])=>{if(t<=lt)c=v});l.t=fmtT(lt+c)});
   const city=(d0.stops.find(s=>s.ll)||{}).city||'';
-  (e.add||[]).forEach(a=>{const k=Math.round(+a.krw||0);d.cost+=k;const g=GEO[a.what];if(!Array.isArray(g))geoAdd(a.what,city,dayNear(d0));d.stops.push({t:a.t,type:a.type||'Sight',what:a.what,place:a.what,city,krw:k,notes:'Added by you',hours:'',ll:Array.isArray(g)?g:null,cid:a.id})});
+  (e.add||[]).forEach(a=>{const k=Math.round(+a.krw||0);d.cost+=k;const g=GEO[a.what];if(!Array.isArray(g)||GN[a.what]===undefined)geoAdd(a.what,city,dayNear(d0));const rn=realName(a.what);d.stops.push({t:a.t,type:a.type||'Sight',what:rn,place:rn,typed:rn!==a.what?a.what:undefined,city,krw:k,notes:'Added by you',hours:'',ll:Array.isArray(g)?g:null,cid:a.id})});
   d.stops.sort((a,b)=>toMin(a.t)-toMin(b.t));
   if(withPicks)applyPicks(d,di);
   d.stops.forEach(s=>{if(!s.hours&&!['Transport','Flight','Hotel','Rest'].includes(s.type)){s.hours=hrsFor(s.place,s.what,s.type);s.hrsAuto=true}});
@@ -2681,5 +2713,31 @@ document.addEventListener('DOMContentLoaded',()=>setTimeout(addBtn,0));addEventL
  document.addEventListener('touchstart',e=>{const z=zone();if(!z||!z.contains(e.target)||e.target.closest('textarea,input,select,.leaflet-container'))return st=0;const p=e.touches[0];sx=p.clientX;sy=p.clientY;st=Date.now()},{passive:true});
  document.addEventListener('touchend',e=>{if(!st)return;const p=e.changedTouches[0],dx=p.clientX-sx,dy=p.clientY-sy;if(Date.now()-st<600&&Math.abs(dx)>80&&Math.abs(dy)<45){const i=cur();if(i<0)return;go(dx<0?i+1:i-1)}st=0},{passive:true});
  upd();setTimeout(upd,800);
+})();
+</script><!-- ===== v11 hide taken-out stops ===== -->
+<style id="off11css">
+body:not(.off11-show) #list .stop.off{display:none!important}
+.off11{display:block;width:100%;margin:10px 0 4px;padding:10px 12px;min-height:44px;border-radius:12px;border:1px dashed light-dark(#b9c4d4,#3a4a66);background:transparent;color:inherit;font:inherit;font-size:14px;opacity:.8;cursor:pointer;text-align:center}
+.off11:hover{opacity:1}
+</style>
+<script>
+(function(){
+ const KEY=()=>(typeof TRIP!=='undefined'&&TRIP.key?TRIP.key:'trip')+'showOff';
+ if(localStorage.getItem(KEY())==='1')document.body.classList.add('off11-show');
+ let busy=false;
+ function fix(){const list=document.getElementById('list');if(!list||busy)return;busy=true;
+  const show=document.body.classList.contains('off11-show');
+  const stops=[...list.querySelectorAll('.stop[data-s]')],off=stops.filter(s=>s.classList.contains('off'));
+  let n=0;stops.forEach(s=>{const num=s.querySelector('.num');if(!num)return;if(!s.dataset.n0)s.dataset.n0=num.textContent;
+   if(show||!s.classList.contains('off')){n++;const v=show?s.dataset.n0:String(n);if(num.textContent!==v)num.textContent=v}});
+  let b=list.parentElement.querySelector(':scope>.off11');
+  if(!off.length){if(b)b.remove();busy=false;return}
+  if(!b){b=document.createElement('button');b.type='button';b.className='off11';list.after(b);
+   b.onclick=()=>{const on=!document.body.classList.contains('off11-show');document.body.classList.toggle('off11-show',on);localStorage.setItem(KEY(),on?'1':'0');fix()}}
+  const t=show?`Hide the ${off.length} taken-out stop${off.length>1?'s':''}`:`${off.length} taken-out stop${off.length>1?'s':''} hidden · show to put one back`;
+  if(b.textContent!==t)b.textContent=t;busy=false}
+ const start=()=>{const list=document.getElementById('list');if(!list)return setTimeout(start,300);
+  new MutationObserver(()=>{if(!busy)requestAnimationFrame(fix)}).observe(list,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});fix()};
+ start();
 })();
 </script></body></html>
