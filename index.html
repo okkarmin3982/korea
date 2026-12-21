@@ -2427,15 +2427,14 @@ function add(){if(curDay()<0)return;list.querySelectorAll('.stop[data-s]').forEa
  const kk=document.createElement('span');kk.className='gmap6 kmap6';kk.setAttribute('role','link');kk.tabIndex=0;
  if(rt){kk.dataset.u=rt.kakao;kk.dataset.app=rt.kakaoApp;kk.title='Route in KakaoMap: '+rt.from+' → '+p}else{kk.dataset.u='https://map.kakao.com/link/search/'+encodeURIComponent(p);kk.title='Open '+p+' in KakaoMap'}
  kk.textContent=rt?'🟡 Kakao route':'🟡 KakaoMap';box.appendChild(kk);if(rt){a.textContent='📍 Google route';n.textContent='🟢 Naver route';[a,n,kk].forEach(x=>x.classList.add('rt6'));
-  if(rt.when){if(rt.googleT&&!MOB6)a.dataset.u=rt.googleT;[a,n,kk].forEach(x=>{x.dataset.arr=rt.when.t;x.dataset.day=rt.when.day;x.title+=' · arrive by '+rt.when.t+', '+rt.when.day});
-   const w=document.createElement('span');w.className='arr6';w.textContent='🕘 Route to arrive by '+rt.when.t+' · '+rt.when.day;box.insertBefore(w,a)}}})}
+  if(rt.when){if(rt.googleT&&!MOB6)a.dataset.u=rt.googleT;[a,n,kk].forEach(x=>{x.dataset.arr=rt.when.t;x.dataset.day=rt.when.day;x.title+=' · arrive by '+rt.when.t+', '+rt.when.day})}}})}
 const MOB6=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 // after opening a route, remind which time to set in the map app
 function arrTip(a){if(!a.dataset.arr)return;const app=a.classList.contains('nmap6')?'Naver Map':a.classList.contains('kmap6')?'KakaoMap':'Google Maps';
  const auto=app==='Google Maps'&&!MOB6;let tp=document.getElementById('arrTip6');if(!tp){tp=document.createElement('div');tp.id='arrTip6';tp.setAttribute('role','status');document.body.appendChild(tp)}
  tp.innerHTML=auto?'🕘 Google Maps opened with <b>arrive by '+a.dataset.arr+'</b>, '+a.dataset.day+'.':'🕘 In '+app+', tap the time option (<b>출발/도착 시간</b>) and set <b>arrive by '+a.dataset.arr+'</b>, '+a.dataset.day+'.';
  tp.classList.add('on');clearTimeout(tp._t);tp._t=setTimeout(()=>tp.classList.remove('on'),9000)}
-const go=e=>{const a=e.target.closest&&e.target.closest('.gmap6');if(!a)return false;e.preventDefault();e.stopPropagation();arrTip(a);
+const go=e=>{const a=e.target.closest&&e.target.closest('.gmap6');if(!a)return false;e.preventDefault();e.stopPropagation();
  if(a.dataset.app&&/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){let left=false;const h=()=>{left=true};document.addEventListener('visibilitychange',h,{once:true});location.href=a.dataset.app;
   setTimeout(()=>{document.removeEventListener('visibilitychange',h);if(!left&&!document.hidden)window.open(a.dataset.u,'_blank','noopener')},1600);return true}
  window.open(a.dataset.u,'_blank','noopener');return true};
