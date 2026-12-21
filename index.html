@@ -655,6 +655,30 @@ const toMin=s=>{const [hm,x]=String(s).split(' ');const [h,m]=hm.split(':').map(
 const fmtT=m=>{m=Math.max(0,Math.round(m));const nx=m>=1440;if(nx)m-=1440;m=Math.min(m,1439);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')+(nx?' +1':'')};
 let ED=(()=>{try{return JSON.parse(localStorage.getItem(TRIP.key+'edits')||'{}')||{}}catch(e){return {}}})();
 const saveED=()=>{try{localStorage.setItem(TRIP.key+'edits',JSON.stringify(ED))}catch(e){}};
+// ---------- v12: built-in plan for Days 1-7 (from your Excel, 21 Dec 2026) ----------
+// New accounts, and days you have not changed, start with it. Accounts that already changed
+// those days are asked once (banner) whether to switch; the old edits are backed up first.
+const SEED12={"0":{"sh":{"3":-60,"4":105,"6":-315,"7":444},"off":[2,5,8,9],"gap":false,"add":[{"id":"x00","t":"12:30","type":"Sight","what":"Hamdeok Beach","krw":0},{"id":"x01","t":"13:00","type":"Lunch","what":"GOZIP DOL UREOK Jeju Airport Branch 고집돌우럭 제주공항점","krw":0},{"id":"x02","t":"16:00","type":"Hotel","what":"대동호텔","krw":0},{"id":"x03","t":"17:30","type":"Cafe","what":"Jeju Island Farmers Cafe 한라산아래첫마을영농조합법인","krw":0}]},"1":{"sh":{},"off":[3,4,5,6,7],"gap":false,"add":[{"id":"x10","t":"12:30","type":"Sight","what":"Seopjikoji Beach 섭지코지","krw":0},{"id":"x11","t":"13:30","type":"Lunch","what":"제주로운청해원","krw":0},{"id":"x12","t":"15:00","type":"Sight","what":"Jeju Folk Village 제주민속촌","krw":0},{"id":"x13","t":"19:00","type":"Dinner","what":"Dombedon 돔베돈 (Dombedon)","krw":0}]},"2":{"sh":{"2":150,"4":-90},"off":[1,3,5,6],"gap":false,"add":[{"id":"x20","t":"11:00","type":"Sight","what":"Seogwipo Jeongbang Waterfall 정방폭포","krw":0},{"id":"x21","t":"11:30","type":"Sight","what":"Jaguri Park 자구리 문화예술공원","krw":0},{"id":"x22","t":"12:30","type":"Lunch","what":"Negeori Restaurant 네거리식당","krw":0},{"id":"x23","t":"18:00","type":"Sight","what":"Osulloc Tea Museum 오설록 티 뮤지엄","krw":0}]},"3":{"sh":{"5":-390},"off":[2,3,4],"gap":false,"add":[{"id":"x30","t":"12:00","type":"Sight","what":"한라산국립공원 영실 탐방로","krw":0}]},"4":{"sh":{},"off":[],"gap":false,"add":[{"id":"x40","t":"15:30","type":"Sight","what":"Little Prince Statue 어린왕자상","krw":0},{"id":"x41","t":"16:00","type":"Sight","what":"Ami-dong Tombstone Culture Village 아미동비석문화마을","krw":0},{"id":"x42","t":"19:00","type":"Dinner","what":"Halmae Gaya Milmyeon 할매가야밀면","krw":0}]},"5":{"sh":{},"off":[4,5,6],"gap":false,"add":[{"id":"x50","t":"16:00","type":"Sight","what":"APEC Naru Park APEC나루공원","krw":0},{"id":"x51","t":"19:00","type":"Dinner","what":"Cheongchun Jogae Pocha Gwangan branch 청춘조개포차 광안직영점","krw":0},{"id":"x52","t":"20:00","type":"Sight","what":"Oryukdo Skywalk 오륙도 스카이워크","krw":0}]},"6":{"sh":{"5":-90,"9":90},"off":[4,8],"gap":false,"add":[{"id":"x60","t":"12:00","type":"Lunch","what":"Gyeongju Jungang Market 경주중앙시장","krw":0},{"id":"x61","t":"19:00","type":"Sight","what":"Woljeonggyo Bridge 경주 월정교","krw":0}]}},SEED12V='xls-20261221';
+const seedTouched=di=>{const e=ED[di];return !!e&&((e.add||[]).length||(e.off||[]).length||Object.keys(e.sh||{}).length)};
+// keep remarks: a stop you added gets a new id in the built-in plan, so move each remark to the
+// built-in stop with the same name (or same time when the name differs a little)
+function remapRemarks12(oldED){try{const nz=s=>String(s||'').toLowerCase().replace(/[\s()·.,'-]/g,'');const map={};
+ Object.keys(SEED12).forEach(di=>{const nw=SEED12[di].add||[];((oldED&&oldED[di]||{}).add||[]).forEach(o=>{if(!o||!o.id)return;const a=nz(o.what);
+  const n=nw.find(x=>nz(x.what)===a)||nw.find(x=>a&&(nz(x.what).includes(a)||a.includes(nz(x.what))))||nw.find(x=>x.t===o.t);if(n&&n.id!==o.id)map[o.id]=n.id})});
+ if(!Object.keys(map).length)return 0;const RK=TRIP.key+'remarks';let R={};try{R=JSON.parse(localStorage.getItem(RK)||'{}')||{}}catch(e){}let c=0;
+ Object.keys(R).forEach(k=>{const i=k.lastIndexOf('|'),id=k.slice(i+1),to=map[id];if(to&&R[k]&&!R[k.slice(0,i+1)+to]){R[k.slice(0,i+1)+to]=R[k];c++}});
+ localStorage.setItem(RK,JSON.stringify(R));return c}catch(e){return 0}}
+// repair for devices that already switched before remarks were carried over
+try{const bk=localStorage.getItem(TRIP.key+'edits-before-'+SEED12V);if(bk&&!localStorage.getItem(TRIP.key+'rmkfix12')){remapRemarks12(JSON.parse(bk));localStorage.setItem(TRIP.key+'rmkfix12','1')}}catch(e){}
+window.useSeed12=function(){try{localStorage.setItem(TRIP.key+'edits-before-'+SEED12V,JSON.stringify(ED));remapRemarks12(ED);localStorage.setItem(TRIP.key+'rmkfix12','1');
+  ['foodpick','placepick'].forEach(n=>{const k=TRIP.key+n;let o={};try{o=JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){}
+   Object.keys(o).forEach(x=>{const di=parseInt(x,10);if(di>=0&&SEED12[di])delete o[x]});localStorage.setItem(k,JSON.stringify(o))})}catch(e){}
+ Object.keys(SEED12).forEach(di=>{ED[di]=JSON.parse(JSON.stringify(SEED12[di]))});saveED();localStorage.setItem(TRIP.key+'seed',SEED12V)};
+window.SEED12ASK=false;window.SEED12V=SEED12V;
+if(!window.TRIP_RO&&window.TRIP_USER!=='__shared'&&localStorage.getItem(TRIP.key+'seed')!==SEED12V){
+ Object.keys(SEED12).forEach(di=>{if(!seedTouched(di))ED[di]=JSON.parse(JSON.stringify(SEED12[di]))});
+ if(Object.keys(SEED12).some(di=>JSON.stringify(ED[di])!==JSON.stringify(SEED12[di])))window.SEED12ASK=true;else localStorage.setItem(TRIP.key+'seed',SEED12V);
+ saveED()}
 const edDay=i=>{const e=(ED[i]=ED[i]||{});e.sh=e.sh||{};e.off=e.off||[];e.add=e.add||[];return e};
 const sameName=(a,b)=>!!(a&&b&&(a.startsWith(b)||b.startsWith(a)));
 let BASE=[];
@@ -1235,6 +1259,9 @@ const parseLL=t=>{const m=String(t||'').match(/(-?\d{1,2}\.\d{3,})\s*,\s*(-?\d{1
 const GNK=TRIP.base+'gname';
 let GN=(()=>{try{return JSON.parse(localStorage.getItem(GNK)||'{}')||{}}catch(e){return {}}})();
 const saveGN=()=>{try{localStorage.setItem(GNK,JSON.stringify(GN))}catch(e){}};
+// v12: map pins (and real names) for the stops in the built-in Days 1-7 plan, so the map, distances and routes work at once
+const PINS12={"Hamdeok Beach":{"ll":[33.54319,126.66988],"n":"Hamdeok Beach 함덕해수욕장"},"GOZIP DOL UREOK Jeju Airport Branch 고집돌우럭 제주공항점":{"ll":[33.51625,126.52808],"n":""},"대동호텔":{"ll":[33.5138,126.52722],"n":""},"Jeju Island Farmers Cafe 한라산아래첫마을영농조합법인":{"ll":[33.32801,126.37963],"n":""},"Seopjikoji Beach 섭지코지":{"ll":[33.4366,126.92208],"n":""},"Jeju Folk Village 제주민속촌":{"ll":[33.32271,126.84162],"n":""},"Dombedon 돔베돈 (Dombedon)":{"ll":[33.51556,126.52669],"n":""},"Seogwipo Jeongbang Waterfall 정방폭포":{"ll":[33.24486,126.57155],"n":""},"Jaguri Park 자구리 문화예술공원":{"ll":[33.2416,126.5669],"n":""},"Negeori Restaurant 네거리식당":{"ll":[33.2489,126.55914],"n":""},"Osulloc Tea Museum 오설록 티 뮤지엄":{"ll":[33.30537,126.28802],"n":""},"한라산국립공원 영실 탐방로":{"ll":[33.34813,126.49639],"n":""},"Little Prince Statue 어린왕자상":{"ll":[35.09778,129.0086],"n":""},"Ami-dong Tombstone Culture Village 아미동비석문화마을":{"ll":[35.09908,129.01297],"n":""},"Halmae Gaya Milmyeon 할매가야밀면":{"ll":[35.0994,129.0306],"n":""},"APEC Naru Park APEC나루공원":{"ll":[35.17092,129.1253],"n":""},"Cheongchun Jogae Pocha Gwangan branch 청춘조개포차 광안직영점":{"ll":[35.1545,129.1195],"n":""},"Oryukdo Skywalk 오륙도 스카이워크":{"ll":[35.10057,129.12473],"n":""},"Gyeongju Jungang Market 경주중앙시장":{"ll":[35.84421,129.20626],"n":""},"Woljeonggyo Bridge 경주 월정교":{"ll":[35.82926,129.21814],"n":""}};
+(()=>{let g=0,n=0;Object.entries(PINS12).forEach(([k,v])=>{if(!Array.isArray(GEO[k])){GEO[k]=v.ll;g++}if(GN[k]===undefined||(v.n&&!GN[k])){GN[k]=v.n;n++}});if(g)saveGEO();if(n)saveGN()})();
 const HANG=/[\uAC00-\uD7A3]/;
 function biName(nd,fb){nd=nd||{};const base=String(nd.name||fb||'').trim(),en=String(nd['name:en']||'').trim(),ko=String(nd['name:ko']||(HANG.test(base)?base:'')).trim();
  const parts=[];[en||(!HANG.test(base)?base:''),ko||(!en?base:'')].forEach(p=>{if(p&&!parts.some(x=>x.toLowerCase()===p.toLowerCase()))parts.push(p)});return parts.join(' ')}
@@ -2371,7 +2398,7 @@ apply();
 </script>
 <style id="stopMap">
 .gmap6{display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--blue)!important;font:600 12px/1.6 "Noto Sans",sans-serif!important;cursor:pointer;text-decoration:none;width:max-content}
-.gmap6:hover{background:var(--panel)}.nmap6{margin-left:6px;color:light-dark(#0a7d3b,#3ddc84)!important}.kmap6{margin-left:6px;color:light-dark(#6b5200,#ffd84d)!important}.gmap6:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.gmap6:hover{background:var(--panel)}.arr6{display:block;margin:6px 0 2px;font-size:12.5px;font-weight:600;color:light-dark(#8a4b00,#ffc46b)}#arrTip6{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:1001;max-width:min(92vw,460px);padding:12px 16px;border-radius:12px;background:light-dark(#1d2b3a,#f3f6fb);color:light-dark(#fff,#0d1724);font-size:14px;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.25s}#arrTip6.on{opacity:1;transform:translate(-50%,0)}.nmap6{margin-left:6px;color:light-dark(#0a7d3b,#3ddc84)!important}.kmap6{margin-left:6px;color:light-dark(#6b5200,#ffd84d)!important}.gmap6:focus-visible{outline:3px solid var(--red);outline-offset:1px}
 </style>
 <script>
 (()=>{const list=document.getElementById('list');if(!list)return;
@@ -2386,16 +2413,29 @@ function nvRoute(k){try{const d=window.__D.days[curDay()],s=d&&d.stops[k];if(!s|
  if(!a||(a.ll[0]===s.ll[0]&&a.ll[1]===s.ll[1]))return null;
  const sn=encodeURIComponent(a.place),en=encodeURIComponent(s.place),an=encodeURIComponent(location.hostname||'trip-planner');
  const kn=p=>encodeURIComponent(String(p).replace(/[,/]/g,' '));
- return {from:a.place,
+ const dt=new Date((d.date||'')+'T00:00:00'),ok=!isNaN(dt),hm=String(s.t||'').match(/^(\d{1,2}):(\d{2})/);
+ const when=ok&&hm?{t:hm[1].padStart(2,'0')+':'+hm[2],day:dt.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}:null;
+ const gT=when?`https://www.google.com/maps?saddr=${a.ll[0]},${a.ll[1]}&daddr=${s.ll[0]},${s.ll[1]}&dirflg=r&ttype=arr&date=${String(dt.getMonth()+1).padStart(2,'0')}/${String(dt.getDate()).padStart(2,'0')}/${String(dt.getFullYear()).slice(2)}&time=${(+hm[1])%12||12}:${hm[2]}${+hm[1]<12?'am':'pm'}`:null;
+ return {from:a.place,when,googleT:gT,
+  google:`https://www.google.com/maps/dir/?api=1&origin=${a.ll[0]},${a.ll[1]}&destination=${s.ll[0]},${s.ll[1]}&travelmode=transit`,
+  kakaoApp:`kakaomap://route?sp=${a.ll[0]},${a.ll[1]}&ep=${s.ll[0]},${s.ll[1]}&by=PUBLICTRANSIT`,
   kakao:`https://map.kakao.com/link/by/publictransit/${kn(a.place)},${a.ll[0]},${a.ll[1]}/${kn(s.place)},${s.ll[0]},${s.ll[1]}`,
   app:`nmap://route/public?slat=${a.ll[0]}&slng=${a.ll[1]}&sname=${sn}&dlat=${s.ll[0]}&dlng=${s.ll[1]}&dname=${en}&appname=${an}`,
   web:`https://map.naver.com/index.nhn?slng=${a.ll[1]}&slat=${a.ll[0]}&stext=${sn}&elng=${s.ll[1]}&elat=${s.ll[0]}&etext=${en}&menu=route&pathType=1`}}catch(e){return null}}
 function add(){if(curDay()<0)return;list.querySelectorAll('.stop[data-s]').forEach(b=>{if(b.querySelector('.gmap6'))return;const p=placeOf(+b.dataset.s);if(!p)return;
- const box=b.querySelector(':scope>div')||b;const a=document.createElement('span');a.className='gmap6';a.setAttribute('role','link');a.tabIndex=0;a.dataset.u=url(p);a.title='Open '+p+' in Google Maps';a.textContent='📍 Google Maps';box.appendChild(a);const n=document.createElement('span');n.className='gmap6 nmap6';n.setAttribute('role','link');n.tabIndex=0;const rt=nvRoute(+b.dataset.s);if(rt){n.dataset.u=rt.web;n.dataset.app=rt.app;n.title='Route in Naver Map: '+rt.from+' → '+p}else{n.dataset.u=nurl(p);n.title='Open '+p+' in Naver Map'}n.textContent='🟢 Naver Map';box.appendChild(n);
+ const box=b.querySelector(':scope>div')||b;const a=document.createElement('span');a.className='gmap6';a.setAttribute('role','link');a.tabIndex=0;const rt=nvRoute(+b.dataset.s);if(rt){a.dataset.u=rt.google;a.title='Route in Google Maps: '+rt.from+' → '+p}else{a.dataset.u=url(p);a.title='Open '+p+' in Google Maps'}a.textContent='📍 Google Maps';box.appendChild(a);const n=document.createElement('span');n.className='gmap6 nmap6';n.setAttribute('role','link');n.tabIndex=0;if(rt){n.dataset.u=rt.web;n.dataset.app=rt.app;n.title='Route in Naver Map: '+rt.from+' → '+p}else{n.dataset.u=nurl(p);n.title='Open '+p+' in Naver Map'}n.textContent='🟢 Naver Map';box.appendChild(n);
  const kk=document.createElement('span');kk.className='gmap6 kmap6';kk.setAttribute('role','link');kk.tabIndex=0;
- if(rt){kk.dataset.u=rt.kakao;kk.title='Route in KakaoMap: '+rt.from+' → '+p}else{kk.dataset.u='https://map.kakao.com/link/search/'+encodeURIComponent(p);kk.title='Open '+p+' in KakaoMap'}
- kk.textContent='🟡 KakaoMap';box.appendChild(kk)})}
-const go=e=>{const a=e.target.closest&&e.target.closest('.gmap6');if(!a)return false;e.preventDefault();e.stopPropagation();
+ if(rt){kk.dataset.u=rt.kakao;kk.dataset.app=rt.kakaoApp;kk.title='Route in KakaoMap: '+rt.from+' → '+p}else{kk.dataset.u='https://map.kakao.com/link/search/'+encodeURIComponent(p);kk.title='Open '+p+' in KakaoMap'}
+ kk.textContent=rt?'🟡 Kakao route':'🟡 KakaoMap';box.appendChild(kk);if(rt){a.textContent='📍 Google route';n.textContent='🟢 Naver route';[a,n,kk].forEach(x=>x.classList.add('rt6'));
+  if(rt.when){if(rt.googleT&&!MOB6)a.dataset.u=rt.googleT;[a,n,kk].forEach(x=>{x.dataset.arr=rt.when.t;x.dataset.day=rt.when.day;x.title+=' · arrive by '+rt.when.t+', '+rt.when.day});
+   const w=document.createElement('span');w.className='arr6';w.textContent='🕘 Route to arrive by '+rt.when.t+' · '+rt.when.day;box.insertBefore(w,a)}}})}
+const MOB6=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+// after opening a route, remind which time to set in the map app
+function arrTip(a){if(!a.dataset.arr)return;const app=a.classList.contains('nmap6')?'Naver Map':a.classList.contains('kmap6')?'KakaoMap':'Google Maps';
+ const auto=app==='Google Maps'&&!MOB6;let tp=document.getElementById('arrTip6');if(!tp){tp=document.createElement('div');tp.id='arrTip6';tp.setAttribute('role','status');document.body.appendChild(tp)}
+ tp.innerHTML=auto?'🕘 Google Maps opened with <b>arrive by '+a.dataset.arr+'</b>, '+a.dataset.day+'.':'🕘 In '+app+', tap the time option (<b>출발/도착 시간</b>) and set <b>arrive by '+a.dataset.arr+'</b>, '+a.dataset.day+'.';
+ tp.classList.add('on');clearTimeout(tp._t);tp._t=setTimeout(()=>tp.classList.remove('on'),9000)}
+const go=e=>{const a=e.target.closest&&e.target.closest('.gmap6');if(!a)return false;e.preventDefault();e.stopPropagation();arrTip(a);
  if(a.dataset.app&&/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){let left=false;const h=()=>{left=true};document.addEventListener('visibilitychange',h,{once:true});location.href=a.dataset.app;
   setTimeout(()=>{document.removeEventListener('visibilitychange',h);if(!left&&!document.hidden)window.open(a.dataset.u,'_blank','noopener')},1600);return true}
  window.open(a.dataset.u,'_blank','noopener');return true};
@@ -2663,6 +2703,7 @@ document.addEventListener('DOMContentLoaded',()=>setTimeout(addBtn,0));addEventL
  .gmap6::before{content:'\1F4CD  Google';font-size:13px}
  .gmap6.nmap6::before{content:'\1F7E2  Naver'}
  .gmap6.kmap6::before{content:'\1F7E1  Kakao'}
+ .gmap6.rt6::after{content:' \2192';font-size:13px;margin-left:3px}
  /* stop card: number + time on the left, words get the full width */
  .stop{padding-top:10px!important;padding-bottom:10px!important;grid-template-columns:42px minmax(0,1fr) 60px!important;grid-template-rows:auto auto 1fr;column-gap:10px!important}
  .stop>.num{grid-column:1;grid-row:1;justify-self:center}
@@ -2739,5 +2780,21 @@ body:not(.off11-show) #list .stop.off{display:none!important}
  const start=()=>{const list=document.getElementById('list');if(!list)return setTimeout(start,300);
   new MutationObserver(()=>{if(!busy)requestAnimationFrame(fix)}).observe(list,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});fix()};
  start();
+})();
+</script><!-- ===== v12 offer the built-in Days 1-7 plan ===== -->
+<style>
+#seed12{position:fixed;left:12px;right:12px;top:12px;z-index:1000;max-width:560px;margin:0 auto;padding:14px 16px;border-radius:14px;background:light-dark(#fff8e1,#2b2410);color:inherit;border:1px solid light-dark(#e8c96a,#6b5a20);box-shadow:0 8px 28px rgba(0,0,0,.35);font-size:14px;line-height:1.45}
+#seed12 b{display:block;font-size:15px;margin-bottom:4px}
+#seed12 .r{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+#seed12 button{min-height:42px;padding:6px 14px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;border:1px solid light-dark(#c9b26a,#6b5a20);background:transparent;color:inherit}
+#seed12 button.y{background:light-dark(#0a7d3b,#2fbf6b);border-color:transparent;color:#fff}
+</style>
+<script>
+(function(){if(!window.SEED12ASK||!window.useSeed12)return;
+ const b=document.createElement('div');b.id='seed12';b.setAttribute('role','dialog');b.setAttribute('aria-label','Updated plan for Days 1 to 7');
+ b.innerHTML='<b>Updated plan for Days 1–7</b>This page now has your plan from the Excel sheet (21 Dec) built in. This device has different changes for some of those days. Use the built-in plan here? Your current changes are backed up first.<div class="r"><button type="button" class="y">Use the built-in plan</button><button type="button" class="n">Keep this device\'s plan</button></div>';
+ document.body.appendChild(b);
+ b.querySelector('.y').onclick=()=>{useSeed12();location.reload()};
+ b.querySelector('.n').onclick=()=>{localStorage.setItem(TRIP.key+'seed',window.SEED12V);b.remove()};
 })();
 </script></body></html>
